@@ -975,6 +975,13 @@ window.LRC_ES={
 "Your letter to your Council Member": "Tu carta a tu concejal",
 "Fill-in template · add your name and why it matters to you": "Plantilla para completar · añade tu nombre y por qué te importa",
 "Download (Word)": "Descargar (Word)",
-"Find my Council Member": "Buscar mi concejal"
+"Find my Council Member": "Buscar mi concejal",
+"Read": "Leer",
+"Download PDF": "Descargar PDF",
+"Download Word": "Descargar Word",
+"New document": "Documento nuevo",
+"Our letter to the NYC City Council": "Nuestra carta al Concejo Municipal de NYC",
+"Read and download the letter, plus a ready-to-send letter for your own Council Member.": "Lee y descarga la carta, y una carta lista para enviar a tu concejal.",
+"Open documents": "Abrir documentos"
 };
 window.LRC_ES_COUNTRIES={"Mexico": "México", "Guatemala": "Guatemala", "El Salvador": "El Salvador", "Honduras": "Honduras", "Nicaragua": "Nicaragua", "Costa Rica": "Costa Rica", "Panama": "Panamá", "Cuba": "Cuba", "Dominican Republic": "República Dominicana", "Dom. Rep.": "Rep. Dom.", "Puerto Rico": "Puerto Rico", "Haiti": "Haití", "Colombia": "Colombia", "Venezuela": "Venezuela", "Ecuador": "Ecuador", "Peru": "Perú", "Bolivia": "Bolivia", "Chile": "Chile", "Argentina": "Argentina", "Uruguay": "Uruguay", "Paraguay": "Paraguay", "Brazil": "Brasil", "Spain": "España", "United States": "Estados Unidos", "the United States": "Estados Unidos", "USA": "EE. UU."};

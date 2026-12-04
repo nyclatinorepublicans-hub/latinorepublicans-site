@@ -346,7 +346,7 @@ body.gated #contactCard{display:none!important}
 .spin{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid rgba(5,42,75,.2);border-top-color:var(--navy);animation:sp 1s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
-<script src="../assets/vendor/qrcode.js?v=1bbe9ae4"></script>
+<script src="../assets/vendor/qrcode.js?v=bc376841"></script>
 </head>
 <body>
 <div class="wrap"><div class="inner">
@@ -411,16 +411,6 @@ body.gated #contactCard{display:none!important}
       <button class="btn ghost sm" id="bDet" type="button">Edit details</button>
       <button class="btn ghost sm" id="bChg" type="button">Change password</button>
       <button class="btn ghost sm" id="bOut" type="button">Sign out</button></span></div>
-    <section class="docs" id="docsBox" aria-labelledby="docsH">
-      <div class="dh"><span class="dk">📜 <span>Club documents</span></span><h2 id="docsH">Protect political freedom in NYC</h2>
-        <p><span>Our push for a City Council law adding political affiliation and expression to the NYC Human Rights Law. Read the letter, then send your own to your Council Member.</span></p></div>
-      <div class="dl">
-        <div class="dc"><b>Letter to the full NYC Council</b><span class="dm"><span>Public version · Dec 4, 2026 · 5 pages</span></span>
-          <a class="btn navy sm" href="/docs/lrc-letter-to-nyc-council-public.pdf" target="_blank" rel="noopener">Read (PDF)</a></div>
-        <div class="dc"><b>Your letter to your Council Member</b><span class="dm"><span>Fill-in template · add your name and why it matters to you</span></span>
-          <span class="db"><a class="btn gold sm" href="/docs/lrc-constituent-letter-template.docx" download>Download (Word)</a><a class="btn ghost sm" href="/docs/lrc-constituent-letter-template.pdf" target="_blank" rel="noopener">PDF</a><a class="btn ghost sm" href="https://council.nyc.gov/map-widget/" target="_blank" rel="noopener">Find my Council Member</a></span></div>
-      </div>
-    </section>
     <section id="qa" class="qa" hidden>
       <b class="qat">Test mode · Quality control</b><p class="small">Switch this test profile to any level to see exactly what a member at that level sees. Each level uses its own test flag.</p>
       <div class="qabtns"><button type="button" data-lv="none">No membership</button><button type="button" data-lv="young">Young Leader · $40</button><button type="button" data-lv="member">Member · $60</button>
@@ -433,6 +423,16 @@ body.gated #contactCard{display:none!important}
       <button class="btn sm gold" type="button" id="bApp">Install</button><button class="link" type="button" id="bAppX" aria-label="Hide">Not now</button></section>
     <div id="paidMsg" class="msg info" hidden></div>
     <div id="mcard"></div>
+    <section class="docs" id="docsBox" data-cat="main" aria-labelledby="docsH">
+      <div class="dh"><span class="dk">📄 <span>Documents</span></span><h2 id="docsH">Protect political freedom in NYC</h2>
+        <p><span>Our push for a City Council law adding political affiliation and expression to the NYC Human Rights Law. Read the letter, then send your own to your Council Member.</span></p></div>
+      <div class="dl">
+        <div class="dc"><b>Letter to the full NYC Council</b><span class="dm"><span>Public version · Dec 4, 2026 · 5 pages</span></span>
+          <span class="db"><a class="btn navy sm" href="/docs/lrc-letter-to-nyc-council-public.pdf" target="_blank" rel="noopener">Read</a><a class="btn gold sm" href="/docs/lrc-letter-to-nyc-council-public.pdf" download="Letter-to-NYC-Council-Latino-Republican-Club.pdf">Download PDF</a></span></div>
+        <div class="dc"><b>Your letter to your Council Member</b><span class="dm"><span>Fill-in template · add your name and why it matters to you</span></span>
+          <span class="db"><a class="btn gold sm" href="/docs/lrc-constituent-letter-template.docx" download="Constituent-Letter-to-Council-Member.docx">Download Word</a><a class="btn navy sm" href="/docs/lrc-constituent-letter-template.pdf" download="Constituent-Letter-to-Council-Member.pdf">Download PDF</a><a class="btn ghost sm" href="https://council.nyc.gov/map-widget/" target="_blank" rel="noopener">Find my Council Member</a></span></div>
+      </div>
+    </section>
     <section class="card" id="detCard" hidden><h2>My details</h2>
       <form id="fDet" novalidate><label for="dNm">Full name</label><input id="dNm" type="text" autocomplete="name" maxlength="80" class="tin">
         <label for="dPh" style="margin-top:12px">Phone <span class="opt">(optional)</span></label><input id="dPh" type="tel" autocomplete="tel" maxlength="20" class="tin">
@@ -1542,6 +1542,9 @@ function renderMemberNotif(){const d=data,now=Date.now(),win=NOTIF_DAYS*864e5,es
   {const g={};(d.tickets||[]).filter(t=>t.gift&&t.status!=="void"&&(!t.gift_opened_at||fresh(t.gift_opened_at))).forEach(t=>{(g[t.event_id]=g[t.event_id]||[]).push(t);});
    Object.entries(g).forEach(([eid,ts])=>{const e=(d.events||[]).find(x=>x.id===eid),t=ts[0];items.push({k:"gift",key:"gift:"+eid,at:Date.parse(t.created_at),
     html:`<span class="ntag gold">🎁 <span>A gift for you</span></span><b>${ts.length} ${ts.length===1?`<span>ticket</span>`:`<span>tickets</span>`}: ${esc(e?title(e):"Event")}</b>${t.gift_note?`<div>“${esc(t.gift_note)}”</div>`:""}<a href="#tickets" data-jump="tickets" data-tkev="${esc(eid)}">See tickets</a>`});});}
+  {let seen=0;const kk="lrc_docs_seen:"+(d.email||"");try{seen=+localStorage.getItem(kk)||0;if(!seen){seen=now;localStorage.setItem(kk,String(now));}}catch(e){seen=now;}
+   if(now-seen<win)items.push({k:"docs",key:"docs:council-2026-12",at:Date.parse("2026-12-04T20:00:00Z"),
+    html:`<span class="ntag gold">📄 <span>New document</span></span><b><span>Our letter to the NYC City Council</span></b><div><span>Read and download the letter, plus a ready-to-send letter for your own Council Member.</span></div><a href="#docsBox" data-jump="docsBox">Open documents</a>`});}
   if((d.member||d.isBoard)&&(!d.prof.welcome_seen_at||fresh(d.prof.welcome_seen_at)))items.push({k:"welcome",key:"welcome",at:d.prof.welcome_seen_at?Date.parse(d.prof.welcome_seen_at):now+1,
     html:`<span class="ntag gold">🎬 <span>Welcome from the Chairman</span></span><b>A message for our members</b><div><span>A short video from Chairman Elijah Diaz.</span></div><button type="button" class="link" data-welcome>▶ <span>Watch the welcome video</span></button>`});
   const hid=new Set((d.prof&&d.prof.notif_hidden)||[]);const all=items.length;
@@ -1721,5 +1724,5 @@ addEventListener("lrc-lang",render);
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=1bbe9ae4"></script><script src="../assets/i18n.js?v=1bbe9ae4"></script>
+</script><script src="../assets/i18n-es.js?v=bc376841"></script><script src="../assets/i18n.js?v=bc376841"></script>
 </body></html>

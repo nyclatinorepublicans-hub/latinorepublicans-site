@@ -963,6 +963,18 @@ window.LRC_ES={
 "Create Free Account →": "Crear cuenta gratis →",
 "Get first notice when tickets open.": "Entérate primero cuando abran las entradas.",
 "Create a free account": "Crea una cuenta gratis",
-"Search your country": "Busca tu país"
+"Search your country": "Busca tu país",
+"Read our letter to the City Council": "Lee nuestra carta al Concejo Municipal",
+"We're asking the Council to protect New Yorkers from being fired, disciplined or refused service over their politics. Create a free account to read the letter and get a ready-to-send letter for your own Council Member.": "Le pedimos al Concejo que proteja a los neoyorquinos de ser despedidos, sancionados o rechazados en un negocio por su política. Crea una cuenta gratis para leer la carta y recibir una carta lista para enviar a tu concejal.",
+"Club documents": "Documentos del club",
+"Protect political freedom in NYC": "Protejamos la libertad política en NYC",
+"Our push for a City Council law adding political affiliation and expression to the NYC Human Rights Law. Read the letter, then send your own to your Council Member.": "Nuestra campaña por una ley del Concejo que añada la afiliación y la expresión política a la Ley de Derechos Humanos de NYC. Lee la carta y luego envía la tuya a tu concejal.",
+"Letter to the full NYC Council": "Carta a todo el Concejo de NYC",
+"Public version · Dec 4, 2026 · 5 pages": "Versión pública · 4 dic 2026 · 5 páginas",
+"Read (PDF)": "Leer (PDF)",
+"Your letter to your Council Member": "Tu carta a tu concejal",
+"Fill-in template · add your name and why it matters to you": "Plantilla para completar · añade tu nombre y por qué te importa",
+"Download (Word)": "Descargar (Word)",
+"Find my Council Member": "Buscar mi concejal"
 };
 window.LRC_ES_COUNTRIES={"Mexico": "México", "Guatemala": "Guatemala", "El Salvador": "El Salvador", "Honduras": "Honduras", "Nicaragua": "Nicaragua", "Costa Rica": "Costa Rica", "Panama": "Panamá", "Cuba": "Cuba", "Dominican Republic": "República Dominicana", "Dom. Rep.": "Rep. Dom.", "Puerto Rico": "Puerto Rico", "Haiti": "Haití", "Colombia": "Colombia", "Venezuela": "Venezuela", "Ecuador": "Ecuador", "Peru": "Perú", "Bolivia": "Bolivia", "Chile": "Chile", "Argentina": "Argentina", "Uruguay": "Uruguay", "Paraguay": "Paraguay", "Brazil": "Brasil", "Spain": "España", "United States": "Estados Unidos", "the United States": "Estados Unidos", "USA": "EE. UU."};

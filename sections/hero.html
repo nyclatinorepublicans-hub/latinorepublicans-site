@@ -109,8 +109,8 @@ h1{margin:0;line-height:0}
       <a class="btn line" id="eventsLink" href="../#events" target="_top">Upcoming Events</a>
     </div>
     <div class="free" aria-label="Free club account">
-      <p class="fh"><span class="star">★</span> <span>Free club account</span></p>
-      <p class="fd">Not sure which membership yet? Create a free account, show your flag and follow club events. Upgrade anytime.</p>
+      <p class="fh"><span class="star">📜</span> <span>Read our letter to the City Council</span></p>
+      <p class="fd">We're asking the Council to protect New Yorkers from being fired, disciplined or refused service over their politics. Create a free account to read the letter and get a ready-to-send letter for your own Council Member.</p>
       <div class="fb"><a class="btn gold" href="https://www.latinorepublicans.org/account/?signup=1" target="_top">Create free account</a><a class="btn line" href="https://www.latinorepublicans.org/account/?signin=1" target="_top">Sign in</a></div>
     </div>
     <div class="social" id="social"><span class="lbl">Follow us</span></div>
@@ -700,6 +700,7 @@ function drawFireworksStep(){for(const b of bursts)for(const p of b.parts){p.x+=
     var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.defaultPrevented) return;
     var h0=a.getAttribute('href')||''; if(h0.length>1&&h0.charAt(0)==='#') return;  /* in-page links (notifications, jump links) stay put */
     if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1) return;
+    if(a.target==='_blank'||a.hasAttribute('download')) return;  /* documents open in a new tab / download */
     var u; try{u=new URL(a.getAttribute('href'),location.href);}catch(err){return;}
     if(u.origin!==location.origin) return;            /* Stripe, socials, email: leave alone */
     e.preventDefault(); e.stopPropagation(); parent.postMessage({lrc:'go',href:u.href},'*');
@@ -707,5 +708,5 @@ function drawFireworksStep(){for(const b of bursts)for(const p of b.parts){p.x+=
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=388a93c7"></script><script src="../assets/i18n.js?v=388a93c7"></script>
+</script><script src="../assets/i18n-es.js?v=1bbe9ae4"></script><script src="../assets/i18n.js?v=1bbe9ae4"></script>
 </body></html>

@@ -105,6 +105,7 @@ details.tkev>.tickets{padding:0 12px 12px}details.tkev.past{opacity:.8}
 .code{font:800 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:var(--navy)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
 .evwrap.gala{border-radius:16px;box-shadow:0 0 0 3px #f5d066,0 12px 28px rgba(214,168,68,.25);background:linear-gradient(180deg,#fff8e4,#fff);padding:4px 10px 6px;margin:8px 0 14px}.evwrap.gala h3{color:#052a4b}
+.ev .meta .addr{display:block;margin-top:2px;font-size:13.5px;color:#3d4f63}
 .ev .bnote{margin-top:6px;font-size:13.5px;color:#8a6118;font-weight:600}
 .chip.gold{background:#fff3cf;color:#8a6118;box-shadow:inset 0 0 0 1.5px #ecd28f}
 .chip{font:800 11px "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:#e9eef5;color:#2a4566}
@@ -349,7 +350,7 @@ body.gated #contactCard{display:none!important}
 .spin{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid rgba(5,42,75,.2);border-top-color:var(--navy);animation:sp 1s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
-<script src="../assets/vendor/qrcode.js?v=cfc88d66"></script>
+<script src="../assets/vendor/qrcode.js?v=c7d4ddce"></script>
 </head>
 <body>
 <div class="wrap"><div class="inner">
@@ -1061,7 +1062,7 @@ function render(){
     const pair=PAIR_CENTS[ev.slug]||0,tot=n=>pair?Math.floor(n/2)*pair+(n%2)*p:n*p;
     const opts=(p?[1,2,3,4,5,6,7,8,9,10]:[1,2,3,4]).map(n=>`<option value="${n}"${p&&pair&&n===2?" selected":""}>${p?`${n} · ${money(tot(n))}`:n}</option>`).join("");
     const head=ev.is_monthly_meeting&&open.indexOf(ev)===0?`<div class="evgroup gold">★ <span>Monthly General Meetings</span> <i>For all club members</i></div>`:!ev.is_monthly_meeting&&open.indexOf(ev)===nMonthly?`<div class="evgroup">${nMonthly?"<span>Other events and gatherings</span>":"<span>Events</span>"}</div>`:"";
-    return head+`<div class="evwrap${ev.is_monthly_meeting?" monthly":""}${ev.is_gala?" gala":""}"><div class="ev"><div>${ev.is_monthly_meeting?'<span class="mbadge">★ <span>Monthly General Meeting</span></span>':ev.category?`<span class="cbadge">${esc(CATS[ev.category]||ev.category)}</span>`:""}<h3>${esc(evTitle(ev))}${ev.listed===false?' <span class="chip void">Hidden</span>':""}${!ev.sales_open?(ev.waitlist?' <span class="chip gold">Waitlist open</span>':' <span class="chip">Sign-ups closed</span>'):""}</h3><div class="meta">${esc(evWhen(ev))}${ev.location?" · "+esc(ev.location):""}</div>
+    return head+`<div class="evwrap${ev.is_monthly_meeting?" monthly":""}${ev.is_gala?" gala":""}"><div class="ev"><div>${ev.is_monthly_meeting?'<span class="mbadge">★ <span>Monthly General Meeting</span></span>':ev.category?`<span class="cbadge">${esc(CATS[ev.category]||ev.category)}</span>`:""}<h3>${esc(evTitle(ev))}${ev.listed===false?' <span class="chip void">Hidden</span>':""}${!ev.sales_open?(ev.waitlist?' <span class="chip gold">Waitlist open</span>':' <span class="chip">Sign-ups closed</span>'):""}</h3><div class="meta">${esc(evWhen(ev))}${ev.venue_name?" · "+esc(ev.venue_name):ev.location?" · "+esc(ev.location):""}${ev.address?`<span class="addr">📍 ${esc(ev.address)}</span>`:""}</div>
       <div class="price">${p?(pair?`${money(p)} <span>each</span> · <b class="pair">2 <span>for</span> ${money(pair)}</b>`:`${money(p)} ${isMem?"<span>member price</span>":(ev.price_member_cents<ev.price_guest_cents?`<span>· members</span> ${money(ev.price_member_cents)}`:"")}`):"<span>Free</span>"}</div>
       ${BUNDLE_NOTE[ev.slug]&&ev.sales_open?`<div class="bnote"><span>${BUNDLE_NOTE[ev.slug]}</span>${d.member&&d.member.status==="active"?"":` · <span>buy your ticket, then join with the same email for $25</span>`}</div>`:""}
       ${mine?`<div class="small"><span>You have</span> ${mine} <span>${mine===1?"ticket":"tickets"}</span></div>`:""}
@@ -1748,5 +1749,5 @@ addEventListener("lrc-lang",render);
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=cfc88d66"></script><script src="../assets/i18n.js?v=cfc88d66"></script>
+</script><script src="../assets/i18n-es.js?v=c7d4ddce"></script><script src="../assets/i18n.js?v=c7d4ddce"></script>
 </body></html>

@@ -60,6 +60,7 @@ h3{font-family:"Archivo","Arial Narrow",sans-serif;font-stretch:80%;font-weight:
 .ticket.featured .tag{background:#052a4b;color:#f5d066;border-color:#052a4b}
 .ticket.featured .stubinfo .when{color:#1b1200}
 .notify{margin:18px auto 0;text-align:center;color:#e9eef6;font-size:15px}.notify a{color:#f5d066;font-weight:700}
+.ticket .addr{margin:-4px 0 8px 20px;font-size:13.5px;color:#5b6b7e}
 .lang-es .tbd{font-size:16px;letter-spacing:0}</style><style id="wix-mobile-fit">/* Wix fit: no sideways scroll; if the Wix box is taller than the content, the section centers and the extra space matches its background */html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{max-width:100%;overflow-x:hidden}body>*{flex:0 0 auto;width:100%;box-sizing:border-box}</style>
 </head>
 <body>
@@ -113,7 +114,7 @@ function gcal(e,d){
   let dates;const s=to24(e.time), en=to24(e.end);
   if(s){const st=ymd+'T'+pad(s[0])+pad(s[1])+'00';const f=en||[Math.min(23,s[0]+2),s[1]];dates=st+'/'+ymd+'T'+pad(f[0])+pad(f[1])+'00';}
   else{const n=new Date(d);n.setDate(n.getDate()+1);dates=ymd+'/'+n.getFullYear()+pad(n.getMonth()+1)+pad(n.getDate());}
-  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title+' | NYC Latino Republican Club')+'&dates='+dates+'&ctz=America/New_York&location='+encodeURIComponent(e.place||'')+'&details='+encodeURIComponent((e.desc||'')+(e.rsvp?'\n\nRSVP: '+e.rsvp:''));
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent(e.title+' | NYC Latino Republican Club')+'&dates='+dates+'&ctz=America/New_York&location='+encodeURIComponent([e.place,e.addr].filter(Boolean).join(', '))+'&details='+encodeURIComponent((e.desc||'')+(e.rsvp?'\n\nRSVP: '+e.rsvp:''));
 }
 const pin='<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C8 2 5 5.1 5 9c0 5.3 7 13 7 13s7-7.7 7-13c0-3.9-3-7-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="#c8693f"/></svg>';
 
@@ -129,7 +130,7 @@ document.getElementById('list').innerHTML = upcoming.length ? upcoming.map(({e,d
   const when=d?DOW[d.getDay()]+(e.time?' · '+esc(e.time)+(e.end?' – '+esc(e.end):''):''):'Date coming soon';
   const btns=(e.rsvp?'<a class="btn red" href="'+esc(e.rsvp)+'" target="_top">'+(e.wait?(window.LRC_LANG==='es'?'Lista de espera':'Join waitlist'):e.paid?(window.LRC_LANG==='es'?'Entradas':'Get tickets'):'RSVP')+'</a>':'')+(d?'<a class="btn line" href="'+gcal(e,d)+'" target="_blank" rel="noopener">+ Calendar</a>':'');
   return '<article class="ticket'+(e.featured?' featured':'')+'"><div class="stub"><div class="date" aria-hidden="true">'+dateBox+'</div><div class="stubinfo"><span class="tag">'+esc(e.type||'Event')+'</span><div class="when">'+when+'</div></div><span class="notch l"></span><span class="notch r"></span></div>'
-   +'<div class="body"><h3>'+esc(e.title)+'</h3>'+(e.subtitle?'<p class="subt">'+esc(e.subtitle)+'</p>':'')+'<p class="where">'+pin+esc(e.place||'Location TBD')+'</p><p class="desc">'+esc(e.desc)+'</p>'+(btns?'<div class="btns">'+btns+'</div>':'')+'</div></article>';
+   +'<div class="body"><h3>'+esc(e.title)+'</h3>'+(e.subtitle?'<p class="subt">'+esc(e.subtitle)+'</p>':'')+'<p class="where">'+pin+esc(e.place||'Location TBD')+'</p>'+(e.addr?'<p class="addr">'+esc(e.addr)+'</p>':'')+'<p class="desc">'+esc(e.desc)+'</p>'+(btns?'<div class="btns">'+btns+'</div>':'')+'</div></article>';
 }).join('') : '<p class="empty">New events are on the way. Follow @latinorepublicansnyc for announcements.</p>';
 }
 drawEvents(EVENTS);
@@ -145,7 +146,7 @@ drawEvents(EVENTS);
   function map(){const es=window.LRC_LANG==="es";
     return rows.map(r=>{const a=r.starts_at?parts(r.starts_at):null,b=r.ends_at?parts(r.ends_at):null;
       return {featured:!!r.is_gala,title:es&&r.title_es?r.title_es:r.title_en,type:r.is_gala?(es?"★ Evento inaugural":"★ Inaugural Event"):r.is_monthly_meeting?"★ Monthly Meeting":(CAT[r.category]||"Event"),date:a?a.date:"",time:a&&r.starts_at?(a.time==="12:00 AM"?(es?"Hora por anunciar":"Time TBA"):a.time):"",end:b?b.time:"",
-        place:[r.venue_name,r.location].filter(Boolean).join(" · ")||"",desc:(es?r.summary_es||r.summary_en:r.summary_en)||"",wait:!!(r.waitlist&&!r.sales_open),paid:!!(r.sales_open&&r.price_guest_cents>0),rsvp:"../account/#events"};});}
+        place:r.venue_name||r.location||"",addr:r.address||"",desc:(es?r.summary_es||r.summary_en:r.summary_en)||"",wait:!!(r.waitlist&&!r.sales_open),paid:!!(r.sales_open&&r.price_guest_cents>0),rsvp:"../account/#events"};});}
   fetch(SB+"/rest/v1/events?select=*&listed=eq.true&order=starts_at.asc.nullslast,title_en.asc",{headers:{apikey:KEY}})
     .then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){rows=j;drawEvents(map());}}).catch(()=>{});
   addEventListener("lrc-lang",()=>{if(rows)drawEvents(map());});
@@ -167,5 +168,5 @@ drawEvents(EVENTS);
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=cfc88d66"></script><script src="../assets/i18n.js?v=cfc88d66"></script>
+</script><script src="../assets/i18n-es.js?v=c7d4ddce"></script><script src="../assets/i18n.js?v=c7d4ddce"></script>
 </body></html>

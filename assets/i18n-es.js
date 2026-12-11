@@ -1003,6 +1003,10 @@ window.LRC_ES={
 "Early access for members": "Acceso anticipado para miembros",
 "Members are signing up early. Sign-ups open to you in": "Los miembros se están inscribiendo antes. Las inscripciones se abren para ti en",
 "each": "c/u",
-"for": "por"
+"for": "por",
+"On the waitlist": "En la lista de espera",
+"on waitlist": "en lista de espera",
+"Waitlist open": "Lista de espera abierta",
+"Waitlist while sign-ups are closed": "Lista de espera mientras las inscripciones están cerradas"
 };
 window.LRC_ES_COUNTRIES={"Mexico": "México", "Guatemala": "Guatemala", "El Salvador": "El Salvador", "Honduras": "Honduras", "Nicaragua": "Nicaragua", "Costa Rica": "Costa Rica", "Panama": "Panamá", "Cuba": "Cuba", "Dominican Republic": "República Dominicana", "Dom. Rep.": "Rep. Dom.", "Puerto Rico": "Puerto Rico", "Haiti": "Haití", "Colombia": "Colombia", "Venezuela": "Venezuela", "Ecuador": "Ecuador", "Peru": "Perú", "Bolivia": "Bolivia", "Chile": "Chile", "Argentina": "Argentina", "Uruguay": "Uruguay", "Paraguay": "Paraguay", "Brazil": "Brasil", "Spain": "España", "United States": "Estados Unidos", "the United States": "Estados Unidos", "USA": "EE. UU."};

@@ -104,6 +104,7 @@ details.tkev>.tickets{padding:0 12px 12px}details.tkev.past{opacity:.8}
 .qr svg{width:170px;height:170px;display:block}
 .code{font:800 15px ui-monospace,Menlo,Consolas,monospace;letter-spacing:.18em;color:var(--navy)}
 .chips{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.chip.gold{background:#fff3cf;color:#8a6118;box-shadow:inset 0 0 0 1.5px #ecd28f}
 .chip{font:800 11px "Archivo",sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:5px 9px;border-radius:999px;background:#e9eef5;color:#2a4566}
 .chip.comp{background:#fff0c7;color:#7a4f00}.chip.used{background:#e6f4ec;color:#145a33}.chip.void{background:#fde8ea;color:#8f1220}
 .tk.is-used .qr{opacity:.35}
@@ -346,7 +347,7 @@ body.gated #contactCard{display:none!important}
 .spin{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid rgba(5,42,75,.2);border-top-color:var(--navy);animation:sp 1s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
-<script src="../assets/vendor/qrcode.js?v=af7335ed"></script>
+<script src="../assets/vendor/qrcode.js?v=5c146819"></script>
 </head>
 <body>
 <div class="wrap"><div class="inner">
@@ -687,10 +688,11 @@ async function fetchAll(){
     api("/rest/v1/comp_grants?select=*&email=eq."+encodeURIComponent(email)),
   ]);
   let qa=[];try{qa=await api("/rest/v1/qa_accounts?select=email&email=eq."+encodeURIComponent(email));}catch(e){}
+  let wl=[];try{wl=await api("/rest/v1/event_waitlist?select=event_id,email,name,created_at&order=created_at.asc");}catch(e){} /* own rows; the board sees everyone */
   let prof=null;try{prof=(await api("/rest/v1/profiles?select=country_code,country_name,flags,name,phone,program_listing,notif_hidden,welcome_seen_at&email=eq."+encodeURIComponent(email)))[0]||null;}catch(e){}
   const out=tickets.filter(t=>t.owner_email!==email);tickets=tickets.filter(t=>t.owner_email===email);
   data={email,user,member:members[0]||null,tickets,events,isAdmin:admins.length>0,exec:admins[0]||null,grants,out,prof:prof||{},all:null,flags:prof?(prof.flags&&prof.flags.length?prof.flags:(prof.country_code?[prof.country_code]:[])):[]};
-  data.isFull=!!(data.exec&&data.exec.role==="full");data.isQA=qa.length>0;
+  data.isFull=!!(data.exec&&data.exec.role==="full");data.isQA=qa.length>0;data.wl=wl;
   data.isBoard=!!(data.exec&&data.exec.title);
   try{data.ins=await api("/rest/v1/insider_updates?select=id,title,month_label,created_at&order=id.desc&limit=3");}catch(e){data.ins=[];}
   try{const [cs,cm]=await Promise.all([api("/rest/v1/committees?select=*&order=name_en.asc"),api("/rest/v1/committee_members?select=committee_id,email,role")]);
@@ -728,6 +730,10 @@ async function fetchAll(){
   }
 }
 function fmtDate(iso){if(!iso)return"";return new Date(iso).toLocaleDateString(L()==="es"?"es-US":"en-US",{year:"numeric",month:"long",day:"numeric"});}
+function wlHTML(ev){const all=(data.wl||[]).filter(w=>w.event_id===ev.id),on=all.some(w=>w.email===data.email),es=L()==="es";
+  const board=data.isBoard?`<span class="chip">${all.length} <span>${all.length===1?"on waitlist":"on waitlist"}</span></span>${all.length?`<button class="btn ghost sm" type="button" data-wlcopy="${ev.id}">${es?"Copiar correos":"Copy emails"}</button>`:""}`:"";
+  return (on?`<span class="chip used rsv">✓ <span>On the waitlist</span></span><button class="btn ghost sm" type="button" data-wl="${ev.id}" data-on="1">${es?"Salir":"Leave"}</button>`
+    :`<button class="btn sm gold" type="button" data-wl="${ev.id}" data-on="0">${es?"Unirme a la lista de espera":"Join the waitlist"}</button>`)+board;}
 function evWhen(ev){if(!ev)return"";if(ev.starts_at&&new Date(ev.starts_at).toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",hour12:false})==="00:00")return new Date(ev.starts_at).toLocaleDateString(L()==="es"?"es-US":"en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",year:"numeric"})+(L()==="es"?" · Hora por anunciar":" · Time TBA");if(ev.starts_at)return new Date(ev.starts_at).toLocaleString(L()==="es"?"es-US":"en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
   return (L()==="es"?ev.date_label_es:ev.date_label_en)||"";}
 const evTitle=ev=>ev?(L()==="es"&&ev.title_es?ev.title_es:ev.title_en):"";
@@ -852,7 +858,7 @@ function openEditor(ev,presetCom){
     <div><label>Venue name</label><input class="tin" id="e_venue_name" value="${v(ev.venue_name)}" maxlength="120" placeholder="e.g. Astoria World Manor"></div>
     <div><label>Street address</label><input class="tin" id="e_address" value="${v(ev.address)}" maxlength="200" placeholder="Street, City, NY ZIP"></div>
     <div><label>Neighborhood (shown on cards)</label><input class="tin" id="e_location" value="${v(ev.location)}" maxlength="80" placeholder="e.g. Astoria, Queens"></div>
-    <div class="chk2"><label><input type="checkbox" id="e_sales_open"${ev.sales_open!==false?" checked":""}> Sign-ups open</label><label><input type="checkbox" id="e_listed"${ev.listed!==false?" checked":""}> Show on website</label></div>
+    <div class="chk2"><label><input type="checkbox" id="e_sales_open"${ev.sales_open!==false?" checked":""}> Sign-ups open</label><label><input type="checkbox" id="e_listed"${ev.listed!==false?" checked":""}> Show on website</label><label><input type="checkbox" id="e_waitlist"${ev.waitlist?" checked":""}> Waitlist while sign-ups are closed</label></div>
    </div>
    <div class="earlybox${pubD?"":" off"}" id="earlyBox">
      <label class="earlyt"><input type="checkbox" id="e_early"${pubD?" checked":""}> <span>★ <b>Early access</b> for members</span></label>
@@ -890,7 +896,7 @@ function openEditor(ev,presetCom){
     const body={title_en:EN.title||ES.title,title_es:ES.title||EN.title,summary_en:EN.summary||null,summary_es:ES.summary||null,about_en:EN.about||null,about_es:ES.about||null,
       is_monthly_meeting:$("e_monthly").checked,host:g("e_host")||null,committee_id:g("e_committee")?+g("e_committee"):null,committee:g("e_committee")?((data.comms.find(c=>c.id===+g("e_committee"))||{}).name_en||null):null,category:g("e_category")||($("e_monthly").checked?"community":null),
       capacity:g("e_capacity")?Math.max(1,parseInt(g("e_capacity"),10)):null,venue_name:g("e_venue_name")||null,address:g("e_address")||null,location:g("e_location")||null,
-      starts_at:d?nyISO(d,st||"00:00"):null,ends_at:d&&en?nyISO(d,en):null,sales_open:$("e_sales_open").checked,listed:$("e_listed").checked,
+      starts_at:d?nyISO(d,st||"00:00"):null,ends_at:d&&en?nyISO(d,en):null,sales_open:$("e_sales_open").checked,listed:$("e_listed").checked,waitlist:$("e_waitlist").checked,
       public_opens_at:$("e_early").checked&&g("e_pub_date")?nyISO(g("e_pub_date"),g("e_pub_time")||"10:00"):null};
     if($("e_early").checked&&!g("e_pub_date")){show(m,"err","Pick the date early access ends (when everyone can sign up), or turn early access off.");$("bEvSave").disabled=false;return;}
     if(body.public_opens_at&&Date.parse(body.public_opens_at)<=Date.now()){show(m,"err","The early-access end date must be in the future.");$("bEvSave").disabled=false;return;}
@@ -1052,11 +1058,11 @@ function render(){
     const pair=PAIR_CENTS[ev.slug]||0,tot=n=>pair?Math.floor(n/2)*pair+(n%2)*p:n*p;
     const opts=(p?[1,2,3,4,5,6,7,8,9,10]:[1,2,3,4]).map(n=>`<option value="${n}"${p&&pair&&n===2?" selected":""}>${p?`${n} · ${money(tot(n))}`:n}</option>`).join("");
     const head=ev.is_monthly_meeting&&open.indexOf(ev)===0?`<div class="evgroup gold">★ <span>Monthly General Meetings</span> <i>For all club members</i></div>`:!ev.is_monthly_meeting&&open.indexOf(ev)===nMonthly?`<div class="evgroup">${nMonthly?"<span>Other events and gatherings</span>":"<span>Events</span>"}</div>`:"";
-    return head+`<div class="evwrap${ev.is_monthly_meeting?" monthly":""}"><div class="ev"><div>${ev.is_monthly_meeting?'<span class="mbadge">★ <span>Monthly General Meeting</span></span>':ev.category?`<span class="cbadge">${esc(CATS[ev.category]||ev.category)}</span>`:""}<h3>${esc(evTitle(ev))}${ev.listed===false?' <span class="chip void">Hidden</span>':""}${!ev.sales_open?' <span class="chip">Sign-ups closed</span>':""}</h3><div class="meta">${esc(evWhen(ev))}${ev.location?" · "+esc(ev.location):""}</div>
+    return head+`<div class="evwrap${ev.is_monthly_meeting?" monthly":""}"><div class="ev"><div>${ev.is_monthly_meeting?'<span class="mbadge">★ <span>Monthly General Meeting</span></span>':ev.category?`<span class="cbadge">${esc(CATS[ev.category]||ev.category)}</span>`:""}<h3>${esc(evTitle(ev))}${ev.listed===false?' <span class="chip void">Hidden</span>':""}${!ev.sales_open?(ev.waitlist?' <span class="chip gold">Waitlist open</span>':' <span class="chip">Sign-ups closed</span>'):""}</h3><div class="meta">${esc(evWhen(ev))}${ev.location?" · "+esc(ev.location):""}</div>
       <div class="price">${p?(pair?`${money(p)} <span>each</span> · <b class="pair">2 <span>for</span> ${money(pair)}</b>`:`${money(p)} ${isMem?"<span>member price</span>":(ev.price_member_cents<ev.price_guest_cents?`<span>· members</span> ${money(ev.price_member_cents)}`:"")}`):"<span>Free</span>"}</div>
       ${mine?`<div class="small"><span>You have</span> ${mine} <span>${mine===1?"ticket":"tickets"}</span></div>`:""}
       ${ev.public_opens_at&&Date.parse(ev.public_opens_at)>Date.now()?`<div class="early">★ <span>Early access for members</span> · <span>Opens to everyone</span> ${esc(new Date(ev.public_opens_at).toLocaleString(L()==="es"?"es-US":"en-US",{timeZone:NY,month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</div>`:""}</div>
-      <div class="act">${!ev.sales_open?"":(ev.public_opens_at&&Date.parse(ev.public_opens_at)>Date.now()&&!earlyOK())?`<a class="btn ghost sm" href="../join/" target="_top">Upgrade for early access</a>`:!p&&mine?`<span class="chip used rsv">✓ Reserved</span>${live.some(t=>t.event_id===ev.id&&t.status==="valid"&&t.kind!=="comp")?`<button class="btn ghost sm" type="button" data-cancel="${ev.id}">Cancel RSVP</button>`:""}`
+      <div class="act">${!ev.sales_open?(ev.waitlist?wlHTML(ev):""):(ev.public_opens_at&&Date.parse(ev.public_opens_at)>Date.now()&&!earlyOK())?`<a class="btn ghost sm" href="../join/" target="_top">Upgrade for early access</a>`:!p&&mine?`<span class="chip used rsv">✓ Reserved</span>${live.some(t=>t.event_id===ev.id&&t.status==="valid"&&t.kind!=="comp")?`<button class="btn ghost sm" type="button" data-cancel="${ev.id}">Cancel RSVP</button>`:""}`
         :`<select id="q-${ev.id}" aria-label="${p?"Tickets":"Quantity"}">${opts}</select><button class="btn sm" type="button" data-ev="${ev.id}">${p?"Buy tickets":"Reserve"}</button>`}</div></div>${aboutHTML(ev)}</div>`;}).join("")
     :`<div class="empty">No events open right now.</div>`;
   $("bNewEv").hidden=!d.isBoard;
@@ -1072,6 +1078,14 @@ function render(){
 /* buy or reserve */
 $("bNewEv").addEventListener("click",()=>openEditor(null));
 $("evList").addEventListener("click",async e=>{
+  const wb=e.target.closest("button[data-wl]");
+  if(wb){wb.disabled=true;const m=$("evMsg"),on=wb.dataset.on==="1";
+    try{await rpc(on?"leave_waitlist":"join_waitlist",{p_event:wb.dataset.wl});show(m,"ok",on?(L()==="es"?"Saliste de la lista de espera.":"You left the waitlist."):(L()==="es"?"¡Estás en la lista de espera! Te avisaremos cuando abran las inscripciones.":"You're on the waitlist! We'll let you know when sign-ups open."));await reload();}
+    catch(err){show(m,"err",err.message||"Something went wrong. Please try again.");wb.disabled=false;}
+    return;}
+  const wc=e.target.closest("button[data-wlcopy]");
+  if(wc){const rows=(data.wl||[]).filter(w=>w.event_id===wc.dataset.wlcopy);const txt=rows.map(w=>(w.name?w.name+" <"+w.email+">":w.email)).join("\n");
+    try{await navigator.clipboard.writeText(txt);show($("evMsg"),"ok",rows.length+(L()==="es"?" correos copiados.":" emails copied."));}catch(err){prompt("Waitlist",txt);}return;}
   const cb=e.target.closest("button[data-cancel]");
   if(cb){cb.disabled=true;const m=$("evMsg");
     try{await api("/functions/v1/buy-ticket",{method:"POST",body:JSON.stringify({action:"cancel",event_id:cb.dataset.cancel,return_url:pageUrl()})});show(m,"ok","Your RSVP was canceled.");await reload();}
@@ -1730,5 +1744,5 @@ addEventListener("lrc-lang",render);
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=af7335ed"></script><script src="../assets/i18n.js?v=af7335ed"></script>
+</script><script src="../assets/i18n-es.js?v=5c146819"></script><script src="../assets/i18n.js?v=5c146819"></script>
 </body></html>

@@ -146,7 +146,7 @@ drawEvents(EVENTS);
     return rows.map(r=>{const a=r.starts_at?parts(r.starts_at):null,b=r.ends_at?parts(r.ends_at):null;
       return {featured:!!r.is_gala,title:es&&r.title_es?r.title_es:r.title_en,type:r.is_gala?(es?"★ Evento inaugural":"★ Inaugural Event"):r.is_monthly_meeting?"★ Monthly Meeting":(CAT[r.category]||"Event"),date:a?a.date:"",time:a&&r.starts_at?(a.time==="12:00 AM"?(es?"Hora por anunciar":"Time TBA"):a.time):"",end:b?b.time:"",
         place:[r.venue_name,r.location].filter(Boolean).join(" · ")||"",desc:(es?r.summary_es||r.summary_en:r.summary_en)||"",wait:!!(r.waitlist&&!r.sales_open),paid:!!(r.sales_open&&r.price_guest_cents>0),rsvp:"../account/#events"};});}
-  fetch(SB+"/rest/v1/events?select=*&listed=eq.true&order=starts_at.asc.nullslast",{headers:{apikey:KEY}})
+  fetch(SB+"/rest/v1/events?select=*&listed=eq.true&order=starts_at.asc.nullslast,title_en.asc",{headers:{apikey:KEY}})
     .then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){rows=j;drawEvents(map());}}).catch(()=>{});
   addEventListener("lrc-lang",()=>{if(rows)drawEvents(map());});
 })();
@@ -167,5 +167,5 @@ drawEvents(EVENTS);
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=7b8a6e16"></script><script src="../assets/i18n.js?v=7b8a6e16"></script>
+</script><script src="../assets/i18n-es.js?v=cfc88d66"></script><script src="../assets/i18n.js?v=cfc88d66"></script>
 </body></html>

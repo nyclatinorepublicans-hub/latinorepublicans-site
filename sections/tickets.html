@@ -47,6 +47,18 @@ select:focus,input:focus{border-color:var(--gold);outline:0}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;text-decoration:none;font:900 13px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .btn.red{background:var(--red);color:#fff;box-shadow:0 3px 0 #8f1020}.btn.gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--navy);box-shadow:0 3px 0 #8a6118}.btn.line{box-shadow:inset 0 0 0 2px var(--navy);color:var(--navy)}
+.addon{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;padding:14px;border-radius:14px;background:#fff3cf;box-shadow:inset 0 0 0 2px var(--gold);cursor:pointer;text-transform:none;letter-spacing:0;font:inherit;color:var(--ink)}
+.addon:has(input:checked){background:#ffe9a8;box-shadow:inset 0 0 0 3px var(--gold-lo)}
+.addon input{flex:0 0 24px;width:24px;height:24px;margin:2px 0 0;padding:0;accent-color:var(--navy);cursor:pointer}
+.addon .at{display:flex;flex-direction:column;gap:4px;flex:1;font-size:15.5px;line-height:1.35}
+.addon .at b{font:900 16px "Archivo",sans-serif;color:var(--navy)}
+.addon .off{align-self:flex-start;font:900 11px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--navy);color:var(--gold-hi);border-radius:999px;padding:3px 9px}
+.addon .fine{font-size:12.5px;color:#6a5420}
+.addon .ap{font:900 20px "Archivo",sans-serif;color:var(--navy);white-space:nowrap;text-align:right}.addon .ap s{display:block;font:600 13px "Hepta Slab",serif;color:#8a7a55}
+.total{margin:14px 0 0;padding:12px 14px;border-radius:12px;background:var(--navy);color:#fff}
+.total .tl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:800 13px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi)}
+.total .tl b{font:900 26px "Archivo",sans-serif;letter-spacing:0;color:#fff}
+.total .bd{margin-top:4px;font-size:13.5px;color:#cfdcec}
 .empty{text-align:center;color:#dfe7f2}
 .hide{display:none}
 </style></head>
@@ -66,6 +78,8 @@ select:focus,input:focus{border-color:var(--gold);outline:0}
     <select id="qty"></select>
     <label for="email">Your email</label>
     <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
+    <label class="addon" id="addonBox" hidden><input type="checkbox" id="addMem"><span class="at"><b id="addT">Add 1 year of club membership</b><i class="off" id="addOff">Membership 50% off · save $25</i><span class="fine" id="addFine">Becomes active with your ticket. Renews at $50/year; cancel anytime.</span></span><span class="ap"><span id="addP">+$25</span><s>$50</s></span></label>
+    <div class="total" aria-live="polite"><div class="tl"><span id="totL">Total</span><b id="tot">$75</b></div><div class="bd" id="totBd"></div></div>
     <p class="note"><b>Important:</b> <span>use this same email when you create your free club account. That's where your QR-code tickets will appear.</span></p>
     <p class="err" id="err" role="alert"></p>
     <button class="go" id="go" type="submit"><span id="goTxt">Continue to secure checkout</span> <span aria-hidden="true">→</span></button>
@@ -79,9 +93,9 @@ select:focus,input:focus{border-color:var(--gold);outline:0}
     <ol class="steps">
       <li><i>1</i><span><b>Create your free club account</b> <span>with that same email (or sign in if you already have one).</span></span></li>
       <li><i>2</i><span><span>Open</span> <b>My Tickets</b> <span>in your profile to see your QR codes. Show them at the door.</span></span></li>
-      <li><i>3</i><span><span>Want a year of club membership? With your ticket it's</span> <b>$25</b> <span>instead of $50.</span></span></li>
+      <li><i>3</i><span id="doneM3"><span>Want a year of club membership? With your ticket it's</span> <b>$25</b> <span>instead of $50.</span></span></li>
     </ol>
-    <div class="btnrow"><a class="btn red" id="doneAcct" href="../account/" target="_top">Create account / Sign in</a><a class="btn gold" href="../join/" target="_top">Join for $25</a></div>
+    <div class="btnrow"><a class="btn red" id="doneAcct" href="../account/" target="_top">Create account / Sign in</a><a class="btn gold" id="doneJoin" href="../join/" target="_top">Join for $25</a></div>
   </div>
 
   <p class="empty" id="none" hidden>No events are selling tickets right now. <a href="../#events" target="_top">See upcoming events</a>.</p>
@@ -105,15 +119,27 @@ function paint(){if(!ev)return;const p=ev.price_guest_cents,b=BUNDLE[ev.slug];
   $("evWhen").innerHTML=ev.starts_at?"<b>"+esc(fmt(ev.starts_at,{weekday:"long",month:"long",day:"numeric",year:"numeric"}))+"</b> · "+(tba?(es()?"Hora por anunciar":"Time TBA"):esc(fmt(ev.starts_at,{hour:"numeric",minute:"2-digit"}))+(ev.ends_at?"–"+esc(fmt(ev.ends_at,{hour:"numeric",minute:"2-digit"})):"")):esc((es()?ev.date_label_es:ev.date_label_en)||"");
   $("evWhere").innerHTML="📍 <b>"+esc(ev.venue_name||ev.location||"")+"</b>"+(ev.address?"<br>"+esc(ev.address):"");
   $("prices").innerHTML='<li><span>'+(es()?"Solo la entrada":"Ticket only")+'</span><b>'+money(p)+'</b></li>'+
-    (b?'<li class="best"><span class="pl"><span>'+(es()?"Entrada + 1 año de membresía":"Ticket + 1 year of membership")+'</span><i class="off">'+(es()?"Membresía 50% de descuento":"Membership 50% off")+'</i><span class="how">'+(es()?"Compra tu entrada aquí y luego únete con el mismo correo por "+money(b)+".":"Buy your ticket here, then join with the same email for "+money(b)+".")+'</span></span><b>'+money(p+b)+'</b></li>':'');
+    (b?'<li class="best"><span class="pl"><span>'+(es()?"Entrada + 1 año de membresía":"Ticket + 1 year of membership")+'</span><i class="off">'+(es()?"Membresía 50% de descuento":"Membership 50% off")+'</i><span class="how">'+(es()?"Marca la membresía abajo.":"Check the membership box below.")+'</span></span><b>'+money(p+b)+'</b></li>':'');
+  $("addonBox").hidden=!b;
+  if(b){$("addT").textContent=es()?"Agrega 1 año de membresía del club":"Add 1 year of club membership";
+    $("addOff").textContent=es()?"Membresía 50% de descuento · ahorra "+money(b):"Membership 50% off · save "+money(b);
+    $("addFine").textContent=es()?"Se activa con tu entrada. Se renueva a $50 al año; cancela cuando quieras.":"Becomes active with your ticket. Renews at $50/year; cancel anytime.";
+    $("addP").textContent="+"+money(b);}
   const keep=$("qty").value||"1";
-  $("qty").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>'<option value="'+n+'">'+n+' · '+money(n*p)+'</option>').join("");$("qty").value=keep;}
+  $("qty").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>'<option value="'+n+'">'+n+' · '+money(n*p)+'</option>').join("");$("qty").value=keep;total();}
+function total(){if(!ev)return;const p=ev.price_guest_cents,b=BUNDLE[ev.slug],n=+$("qty").value||1,m=!!b&&$("addMem").checked;
+  $("tot").textContent=money(n*p+(m?b:0));$("totL").textContent=es()?"Total":"Total";
+  const t=n+" × "+(es()?"entrada":"ticket")+" "+money(p);
+  $("totBd").textContent=m?t+" + "+(es()?"membresía 1 año ":"1-year membership ")+money(b)+(es()?" (normal $50)":" (reg. $50)"):t;
+  $("goTxt").textContent=(es()?"Pagar ":"Pay ")+money(n*p+(m?b:0))+(es()?" de forma segura":" securely");}
+$("qty").addEventListener("change",total);$("addMem").addEventListener("change",()=>{$("err").textContent="";total();});
 
 async function load(){
   if(q.get("paid")==="1"){let em="";try{em=localStorage.getItem("lrc_ticket_email")||"";}catch(e){}
     $("pgTitle").textContent=es()?"¡Listo!":"All set!";$("pgSub").textContent=es()?"Recibirás un recibo de Stripe por correo.":"Stripe will email you a receipt.";
     $("doneEmail").textContent=em||(es()?"el correo que usaste":"the email you used");
     if(em)$("doneAcct").href="../account/?email="+encodeURIComponent(em)+"&setup=1";
+    if(q.get("m")==="1"){$("doneM3").innerHTML=es()?"<b>Tu membresía del club está activa</b> por un año. ¡Bienvenido!":"<b>Your club membership is active</b> for one year. Welcome aboard!";$("doneJoin").hidden=true;}
     $("done").hidden=false;return;}
   try{const r=await fetch(SB+"/rest/v1/events?select=*&listed=eq.true&sales_open=eq.true&price_guest_cents=gt.0&order=starts_at.asc.nullslast",{headers:{apikey:KEY}});
     const rows=await r.json();const want=q.get("event");
@@ -130,10 +156,10 @@ $("buy").addEventListener("submit",async e=>{e.preventDefault();
   try{localStorage.setItem("lrc_ticket_email",email);}catch(e){}
   let ret;try{ret=(window.top||window).location.href;}catch(e){ret=location.href;}
   try{const r=await fetch(SB+"/functions/v1/buy-ticket",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},
-      body:JSON.stringify({event_id:ev.id,qty:+$("qty").value,guest_email:email,lang:es()?"es":"en",return_url:ret})});
+      body:JSON.stringify({event_id:ev.id,qty:+$("qty").value,guest_email:email,membership:!!BUNDLE[ev.slug]&&$("addMem").checked,lang:es()?"es":"en",return_url:ret})});
     const j=await r.json();
     if(j.url){try{window.top.location.href=j.url;}catch(x){location.href=j.url;}return;}
-    err.textContent=j.error==="soldout"?(es()?"No quedan suficientes entradas.":"Not enough tickets left."):j.error==="closed"?(es()?"La venta de entradas está cerrada.":"Ticket sales are closed."):(es()?"No pudimos abrir el pago. Intenta de nuevo.":"We couldn't open checkout. Please try again.");
+    err.textContent=j.error==="already_member"?(es()?"Este correo ya tiene una membresía activa. Desmarca la membresía para comprar solo entradas.":"This email already has an active membership. Uncheck the membership box to buy tickets only."):j.error==="soldout"?(es()?"No quedan suficientes entradas.":"Not enough tickets left."):j.error==="closed"?(es()?"La venta de entradas está cerrada.":"Ticket sales are closed."):(es()?"No pudimos abrir el pago. Intenta de nuevo.":"We couldn't open checkout. Please try again.");
   }catch(x){err.textContent=es()?"Revisa tu conexión e intenta de nuevo.":"Check your connection and try again.";}
   btn.removeAttribute("aria-busy");});
 addEventListener("lrc-lang",paint);
@@ -155,5 +181,5 @@ load();
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=d86d6bf3"></script><script src="../assets/i18n.js?v=d86d6bf3"></script>
+</script><script src="../assets/i18n-es.js?v=54c6ab8d"></script><script src="../assets/i18n.js?v=54c6ab8d"></script>
 </body></html>

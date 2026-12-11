@@ -1037,6 +1037,10 @@ window.LRC_ES={
 "instead of $50.": "en lugar de $50.",
 "Create account / Sign in": "Crear cuenta / Entrar",
 "No events are selling tickets right now.": "No hay eventos vendiendo entradas ahora.",
-"See upcoming events": "Ver próximos eventos"
+"See upcoming events": "Ver próximos eventos",
+"Add 1 year of club membership": "Agrega 1 año de membresía del club",
+"Membership 50% off · save $25": "Membresía 50% de descuento · ahorra $25",
+"Becomes active with your ticket. Renews at $50/year; cancel anytime.": "Se activa con tu entrada. Se renueva a $50 al año; cancela cuando quieras.",
+"Total": "Total"
 };
 window.LRC_ES_COUNTRIES={"Mexico": "México", "Guatemala": "Guatemala", "El Salvador": "El Salvador", "Honduras": "Honduras", "Nicaragua": "Nicaragua", "Costa Rica": "Costa Rica", "Panama": "Panamá", "Cuba": "Cuba", "Dominican Republic": "República Dominicana", "Dom. Rep.": "Rep. Dom.", "Puerto Rico": "Puerto Rico", "Haiti": "Haití", "Colombia": "Colombia", "Venezuela": "Venezuela", "Ecuador": "Ecuador", "Peru": "Perú", "Bolivia": "Bolivia", "Chile": "Chile", "Argentina": "Argentina", "Uruguay": "Uruguay", "Paraguay": "Paraguay", "Brazil": "Brasil", "Spain": "España", "United States": "Estados Unidos", "the United States": "Estados Unidos", "USA": "EE. UU."};

@@ -346,7 +346,7 @@ body.gated #contactCard{display:none!important}
 .spin{display:inline-block;width:18px;height:18px;border-radius:50%;border:3px solid rgba(5,42,75,.2);border-top-color:var(--navy);animation:sp 1s linear infinite;vertical-align:-3px}
 @keyframes sp{to{transform:rotate(360deg)}}
 </style>
-<script src="../assets/vendor/qrcode.js?v=bc376841"></script>
+<script src="../assets/vendor/qrcode.js?v=af7335ed"></script>
 </head>
 <body>
 <div class="wrap"><div class="inner">
@@ -443,9 +443,9 @@ body.gated #contactCard{display:none!important}
     <section id="progCard" class="card slim" hidden><label class="chkline"><input type="checkbox" id="progOpt"> <span><b>Event programs:</b> list my name as an Ambassador in printed event programs</span></label><div id="progMsg" class="msg" hidden></div></section>
     <section id="giftBox" class="giftw" hidden aria-live="polite"></section>
     <section id="earlyNow" class="earlynow" hidden></section>
-    <section id="appGate" class="appgate" hidden><img src="../assets/app-192.png" alt="" width="72" height="72"><h2>The club app is a Patriot and Ambassador benefit</h2>
-      <p>Your membership level doesn't include the app. You can still use your full profile and tickets in your phone's web browser, or upgrade to Patriot to unlock the app.</p>
-      <div class="row" style="justify-content:center"><a class="btn gold" id="gUp" href="../join/" target="_blank" rel="noopener">See memberships</a><a class="btn ghost" id="gWeb" href="../account/" target="_blank" rel="noopener">Open in browser</a></div></section>
+    <section id="appGate" class="appgate" hidden><img src="../assets/app-192.png" alt="" width="72" height="72"><h2>The club app is a member benefit</h2>
+      <p>The app comes with club membership ($50 a year). You can still use your full profile and tickets in your phone's web browser, or join to unlock the app.</p>
+      <div class="row" style="justify-content:center"><a class="btn gold" id="gUp" href="../join/" target="_blank" rel="noopener">Join the club</a><a class="btn ghost" id="gWeb" href="../account/" target="_blank" rel="noopener">Open in browser</a></div></section>
     <section id="contactCard" class="ctcard" hidden><b class="cth">Contact the club</b><div class="ctlist" id="ctList"></div></section>
     <div id="promo"></div>
     <nav class="btabs" id="btabs" hidden aria-label="Profile sections">
@@ -728,7 +728,7 @@ async function fetchAll(){
   }
 }
 function fmtDate(iso){if(!iso)return"";return new Date(iso).toLocaleDateString(L()==="es"?"es-US":"en-US",{year:"numeric",month:"long",day:"numeric"});}
-function evWhen(ev){if(!ev)return"";if(ev.starts_at)return new Date(ev.starts_at).toLocaleString(L()==="es"?"es-US":"en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
+function evWhen(ev){if(!ev)return"";if(ev.starts_at&&new Date(ev.starts_at).toLocaleTimeString("en-US",{timeZone:"America/New_York",hour:"2-digit",minute:"2-digit",hour12:false})==="00:00")return new Date(ev.starts_at).toLocaleDateString(L()==="es"?"es-US":"en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",year:"numeric"})+(L()==="es"?" · Hora por anunciar":" · Time TBA");if(ev.starts_at)return new Date(ev.starts_at).toLocaleString(L()==="es"?"es-US":"en-US",{timeZone:"America/New_York",weekday:"short",month:"short",day:"numeric",year:"numeric",hour:"numeric",minute:"2-digit"});
   return (L()==="es"?ev.date_label_es:ev.date_label_en)||"";}
 const evTitle=ev=>ev?(L()==="es"&&ev.title_es?ev.title_es:ev.title_en):"";
 const money=c=>"$"+(c/100).toFixed(c%100?2:0);
@@ -785,6 +785,7 @@ document.addEventListener("click",e=>{if(e.target.closest("#bFlag"))openFlagPick
 const NY="America/New_York";
 const CATS={gala:"Gala",civics:"Civics",business:"Business",community:"Community",cafecito:"Cafecito",fundraiser:"Fundraiser",workshop:"Workshop",social:"Social Mixer"};
 const loc=()=>L()==="es"?"es-US":"en-US";
+const PAIR_CENTS={"gala-2027":10000}; /* 2-for promotions; must match the buy-ticket function */
 const nyDate=iso=>new Date(iso).toLocaleDateString(loc(),{timeZone:NY,weekday:"long",month:"long",day:"numeric",year:"numeric"});
 const nyTime=iso=>new Date(iso).toLocaleTimeString(loc(),{timeZone:NY,hour:"numeric",minute:"2-digit"});
 function nyParts(iso){const f=new Intl.DateTimeFormat("en-CA",{timeZone:NY,year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date(iso));
@@ -803,7 +804,8 @@ function aboutHTML(ev){
   const es=L()==="es",about=(es?ev.about_es||ev.about_en:ev.about_en)||(es?ev.summary_es||ev.summary_en:ev.summary_en)||"";
   const tbd='<i class="tbd2">To be announced</i>';
   const row=(k,v)=>`<div class="arow"><span>${k}</span><b>${v||tbd}</b></div>`;
-  const time=ev.starts_at?esc(nyTime(ev.starts_at))+(ev.ends_at?" – "+esc(nyTime(ev.ends_at)):""):"";
+  const tba=ev.starts_at&&new Date(ev.starts_at).toLocaleTimeString("en-US",{timeZone:NY,hour:"2-digit",minute:"2-digit",hour12:false})==="00:00"; /* midnight start = time not set yet */
+  const time=ev.starts_at?(tba?(L()==="es"?"Hora por anunciar":"Time TBA"):esc(nyTime(ev.starts_at))+(ev.ends_at?" – "+esc(nyTime(ev.ends_at)):"")):"";
   const date=ev.starts_at?esc(nyDate(ev.starts_at)):esc((es?ev.date_label_es:ev.date_label_en)||"");
   return `<details class="about"><summary>About this event</summary><div class="abody">
     ${about?`<p class="atext">${esc(about)}</p>`:""}
@@ -853,7 +855,7 @@ function openEditor(ev,presetCom){
     <div class="chk2"><label><input type="checkbox" id="e_sales_open"${ev.sales_open!==false?" checked":""}> Sign-ups open</label><label><input type="checkbox" id="e_listed"${ev.listed!==false?" checked":""}> Show on website</label></div>
    </div>
    <div class="earlybox${pubD?"":" off"}" id="earlyBox">
-     <label class="earlyt"><input type="checkbox" id="e_early"${pubD?" checked":""}> <span>★ <b>Early access</b> for Patriots, Ambassadors and sponsors</span></label>
+     <label class="earlyt"><input type="checkbox" id="e_early"${pubD?" checked":""}> <span>★ <b>Early access</b> for members</span></label>
      <div class="earlyw"><p class="small">They get an email and a banner in their profile as soon as you save, and only they can sign up until early access ends. It ends on its own: everyone can sign up from this date and time.</p>
      <div class="two"><div><label>Opens to everyone on</label><input class="tin" id="e_pub_date" type="date" value="${pubD}"></div><div><label>at</label><input class="tin" id="e_pub_time" type="time" value="${pubT||"10:00"}"></div></div>
      ${ev.early_alert_sent_at?`<p class="small ok2">✓ Early-access alert sent to eligible members.</p>`:""}</div>
@@ -905,7 +907,7 @@ function openEditor(ev,presetCom){
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-edit]");if(b&&data&&canEditEv(data.events.find(x=>x.id===b.dataset.edit)||{}))openEditor(data.events.find(x=>x.id===b.dataset.edit));});
 
 /* ===== member perks ===== */
-const UPPER=["patriot","embajador","corporate"];
+const UPPER=["young","member","patriot","embajador","corporate"]; /* Dec 2026: one $50 membership; every active member gets the member perks */
 function perkLevel(){const m=data.member;return !!(m&&m.status==="active"&&UPPER.includes(m.tier));}
 function earlyOK(){return data.isBoard||perkLevel();}
 async function rpc(fn,args){const t=await token();const r=await fetch(SB_URL+"/rest/v1/rpc/"+fn,{method:"POST",headers:{apikey:SB_KEY,Authorization:"Bearer "+t,"Content-Type":"application/json"},body:JSON.stringify(args||{})});const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||"Something went wrong");return j;}
@@ -1014,8 +1016,11 @@ function render(){
   const star=`<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#d6a844" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 20.9l1.6-7L2 9.2l7.1-.6z"/></svg>`;
   if(grant&&grant.promo==="sponsor-gala-2027")promo=`<div class="promo">${star}<div><b class="t">Sponsor gala tickets</b><p><span>Your sponsorship includes</span> <b>${grant.tickets}</b> <span>gala tickets. They are in My Tickets below.</span></p></div></div>`;
   else if(grant)promo=`<div class="promo">${star}<div><b class="t">Gala bonus unlocked</b><p><span>Your free gala tickets:</span> <b>${grant.tickets}</b>. <span>They are in My Tickets below.</span></p></div></div>`;
-  else if(before&&!d.exec&&(!m||(m.tier!=="embajador"&&m.tier!=="corporate")))promo=`<div class="promo">${star}<div><b class="t">Gala promotion</b><p>Join or upgrade on an annual plan before December 31: Patriot members get 2 free Inaugural Gala seats and Ambassador members get 4. One-time promotion; monthly, quarterly and 6-month plans don't include gala seats.</p>
-    <a class="btn sm" style="margin-top:10px" href="../join/" target="_top">See memberships</a></div></div>`;
+  else if(!d.exec&&!(m&&m.status==="active")){const hasTk=(d.tickets||[]).some(t=>t.kind==="paid"&&t.price_cents>0&&t.status!=="void"&&(d.events||[]).some(e=>e.id===t.event_id&&e.slug==="gala-2027"));
+    promo=hasTk?`<div class="promo">${star}<div><b class="t">Ticket holder offer</b><p><span>You have a ticket to the Inaugural Latino Heritage Celebration, so your first year of membership is half off:</span> <b>$25</b> <span>instead of $50. Join with this email and the discount is applied automatically.</span></p>
+    <a class="btn sm" style="margin-top:10px" href="../join/" target="_top">Join for $25</a></div></div>`
+    :`<div class="promo">${star}<div><b class="t">Inaugural Latino Heritage Celebration</b><p><span>January 21, 2027 · 6:30–9:30 PM · Lagos TSQ, Times Square. Tickets $75, or 2 for $100. Ticket holders get their first year of membership half off.</span></p>
+    <a class="btn sm" style="margin-top:10px" href="#events" data-jump="events">Get tickets</a></div></div>`;}
   $("promo").innerHTML=promo;
   /* tickets */
   const tkOpen=new Set([...document.querySelectorAll("#tkList details.tkev[open]")].map(x=>x.dataset.ev));if(window.__tkOpenNext){tkOpen.add(window.__tkOpenNext);window.__tkOpenNext=null;}
@@ -1044,14 +1049,15 @@ function render(){
   const open=d.events.filter(e=>e.listed!==false||d.isFull).sort((a,b)=>(b.is_monthly_meeting?1:0)-(a.is_monthly_meeting?1:0));
   const nMonthly=open.filter(e=>e.is_monthly_meeting).length;
   $("evList").innerHTML=open.length?open.map(ev=>{const p=isMem?ev.price_member_cents:ev.price_guest_cents;const mine=live.filter(t=>t.event_id===ev.id).length;
-    const opts=[1,2,3,4].map(n=>`<option value="${n}">${n}</option>`).join("");
+    const pair=PAIR_CENTS[ev.slug]||0,tot=n=>pair?Math.floor(n/2)*pair+(n%2)*p:n*p;
+    const opts=(p?[1,2,3,4,5,6,7,8,9,10]:[1,2,3,4]).map(n=>`<option value="${n}"${p&&pair&&n===2?" selected":""}>${p?`${n} · ${money(tot(n))}`:n}</option>`).join("");
     const head=ev.is_monthly_meeting&&open.indexOf(ev)===0?`<div class="evgroup gold">★ <span>Monthly General Meetings</span> <i>For all club members</i></div>`:!ev.is_monthly_meeting&&open.indexOf(ev)===nMonthly?`<div class="evgroup">${nMonthly?"<span>Other events and gatherings</span>":"<span>Events</span>"}</div>`:"";
     return head+`<div class="evwrap${ev.is_monthly_meeting?" monthly":""}"><div class="ev"><div>${ev.is_monthly_meeting?'<span class="mbadge">★ <span>Monthly General Meeting</span></span>':ev.category?`<span class="cbadge">${esc(CATS[ev.category]||ev.category)}</span>`:""}<h3>${esc(evTitle(ev))}${ev.listed===false?' <span class="chip void">Hidden</span>':""}${!ev.sales_open?' <span class="chip">Sign-ups closed</span>':""}</h3><div class="meta">${esc(evWhen(ev))}${ev.location?" · "+esc(ev.location):""}</div>
-      <div class="price">${p?`${money(p)} ${isMem?"<span>member price</span>":(ev.price_member_cents<ev.price_guest_cents?`<span>· members</span> ${money(ev.price_member_cents)}`:"")}`:"<span>Free</span>"}</div>
+      <div class="price">${p?(pair?`${money(p)} <span>each</span> · <b class="pair">2 <span>for</span> ${money(pair)}</b>`:`${money(p)} ${isMem?"<span>member price</span>":(ev.price_member_cents<ev.price_guest_cents?`<span>· members</span> ${money(ev.price_member_cents)}`:"")}`):"<span>Free</span>"}</div>
       ${mine?`<div class="small"><span>You have</span> ${mine} <span>${mine===1?"ticket":"tickets"}</span></div>`:""}
-      ${ev.public_opens_at&&Date.parse(ev.public_opens_at)>Date.now()?`<div class="early">★ <span>Early access for Patriots & Ambassadors</span> · <span>Opens to everyone</span> ${esc(new Date(ev.public_opens_at).toLocaleString(L()==="es"?"es-US":"en-US",{timeZone:NY,month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</div>`:""}</div>
+      ${ev.public_opens_at&&Date.parse(ev.public_opens_at)>Date.now()?`<div class="early">★ <span>Early access for members</span> · <span>Opens to everyone</span> ${esc(new Date(ev.public_opens_at).toLocaleString(L()==="es"?"es-US":"en-US",{timeZone:NY,month:"short",day:"numeric",hour:"numeric",minute:"2-digit"}))}</div>`:""}</div>
       <div class="act">${!ev.sales_open?"":(ev.public_opens_at&&Date.parse(ev.public_opens_at)>Date.now()&&!earlyOK())?`<a class="btn ghost sm" href="../join/" target="_top">Upgrade for early access</a>`:!p&&mine?`<span class="chip used rsv">✓ Reserved</span>${live.some(t=>t.event_id===ev.id&&t.status==="valid"&&t.kind!=="comp")?`<button class="btn ghost sm" type="button" data-cancel="${ev.id}">Cancel RSVP</button>`:""}`
-        :`${p?"":`<select id="q-${ev.id}" aria-label="Quantity">${opts}</select>`}<button class="btn sm" type="button" data-ev="${ev.id}">${p?"Buy tickets":"Reserve"}</button>`}</div></div>${aboutHTML(ev)}</div>`;}).join("")
+        :`<select id="q-${ev.id}" aria-label="${p?"Tickets":"Quantity"}">${opts}</select><button class="btn sm" type="button" data-ev="${ev.id}">${p?"Buy tickets":"Reserve"}</button>`}</div></div>${aboutHTML(ev)}</div>`;}).join("")
     :`<div class="empty">No events open right now.</div>`;
   $("bNewEv").hidden=!d.isBoard;
   renderRsvp(byId);
@@ -1081,7 +1087,7 @@ $("evList").addEventListener("click",async e=>{
     if(r.free){window.__tkOpenNext=id;show(m,"ok",r.issued===1?"Reserved! Your ticket is in My Tickets.":"Reserved! Your tickets are in My Tickets.");await reload();jump("tickets");}
   }catch(err){
     const c=err.body&&err.body.error;
-    show(m,"err",c==="early_access"?"Sign-ups are open to Patriots and Ambassadors first. Check back when it opens to everyone, or upgrade for early access.":c==="soldout"?"Sorry, this event is full.":c==="limit"?"You already have the most free tickets allowed for this event (4).":c==="closed"?"Tickets for this event are closed.":c==="signin"||err.message==="signin"?"Please sign in again.":"Something went wrong. Please try again.");
+    show(m,"err",c==="early_access"?"Sign-ups are open to members first. Check back when it opens to everyone, or join the club for early access.":c==="soldout"?"Sorry, this event is full.":c==="limit"?"You already have the most free tickets allowed for this event (4).":c==="closed"?"Tickets for this event are closed.":c==="signin"||err.message==="signin"?"Please sign in again.":"Something went wrong. Please try again.");
     if(err.message==="signin")view("out");
   }
   b.disabled=false;
@@ -1402,18 +1408,18 @@ $("bActRec").addEventListener("click",async()=>{try{const r=await api("/rest/v1/
 /* club app */
 function isStandalone(){try{return topWin.matchMedia("(display-mode: standalone)").matches||topWin.navigator.standalone===true;}catch(e){return false;}}
 function renderApp(){let standalone=false;try{standalone=topWin.matchMedia("(display-mode: standalone)").matches||topWin.navigator.standalone===true;}catch(e){}
-  { const m0=data.member,perk=data.isBoard||!!(m0&&m0.status==="active"&&["patriot","embajador","corporate"].includes(m0.tier));
-    /* the app is a Patriot+ benefit: someone who added it to their home screen on their own sees this instead of their profile */
+  { const m0=data.member,perk=data.isBoard||!!(m0&&m0.status==="active"&&UPPER.includes(m0.tier));
+    /* the app is a member benefit: someone who added it to their home screen on their own sees this instead of their profile */
     const gate=standalone&&!perk&&!data.isQA;document.body.classList.toggle("gated",gate);$("appGate").hidden=!gate;
     const gb=$("bGetApp");if(gb)gb.hidden=standalone||!perk; }
   let hide=false;try{hide=localStorage.getItem("lrc_app_hide")==="1";}catch(e){}
   const q=(()=>{try{return new URLSearchParams(topWin.location.search).get("app")==="1";}catch(e){return false;}})();
-  const mm=data.member,appPerk=data.isBoard||!!(mm&&mm.status==="active"&&["patriot","embajador","corporate"].includes(mm.tier));
+  const mm=data.member,appPerk=data.isBoard||!!(mm&&mm.status==="active"&&UPPER.includes(mm.tier));
   const canUp=!!(mm&&["young","member"].includes(mm.tier));
   $("appCard").hidden=standalone||(hide&&!q)||!(appPerk||canUp);
   $("appCard").classList.toggle("up",!appPerk);
   $("bApp").textContent=appPerk?"Install":"See memberships";
-  if(!appPerk){$("bApp").hidden=false;$("appHow").textContent="The club app is a Patriot and Ambassador benefit: your profile and tickets one tap from your home screen. Upgrade to get it.";return;}
+  if(!appPerk){$("bApp").hidden=false;$("appHow").textContent="The club app comes with membership: your profile and tickets one tap from your home screen. Join the club to get it.";return;}
   const iOS=/iP(hone|ad|od)/.test(navigator.userAgent);
   $("bApp").hidden=false;
   if(iOS){$("appHow").textContent="On iPhone: tap the Share button in Safari, then \"Add to Home Screen\". Sign in once inside the app and it stays signed in.";$("bApp").hidden=true;}
@@ -1533,7 +1539,7 @@ function renderMemberNotif(){const d=data,now=Date.now(),win=NOTIF_DAYS*864e5,es
   const elig=earlyOK();
   (d.events||[]).filter(e=>e.listed!==false&&e.sales_open&&e.public_opens_at&&Date.parse(e.public_opens_at)>now&&fresh(e.early_alert_sent_at||e.updated_at||e.created_at)).forEach(e=>items.push({k:"early",key:"early:"+e.id,at:Date.parse(e.early_alert_sent_at||e.updated_at||e.created_at),until:e.public_opens_at,
     html:elig?`<span class="ntag">★ <span>Early access promotion</span></span><b>${esc(title(e))}</b><div><span>You can sign up now, before anyone else.</span> <span>Early access ends in</span> <b class="cd" data-until="${esc(e.public_opens_at)}">${cdText(Date.parse(e.public_opens_at)-now)}</b></div><a href="#events" data-jump="events">Sign up now</a>`
-             :`<span class="ntag">★ <span>Early access promotion</span></span><b>${esc(title(e))}</b><div><span>Patriots and Ambassadors are signing up early. Sign-ups open to you in</span> <b class="cd" data-until="${esc(e.public_opens_at)}">${cdText(Date.parse(e.public_opens_at)-now)}</b></div><a href="../join/" target="_top">Upgrade for early access</a>`}));
+             :`<span class="ntag">★ <span>Early access promotion</span></span><b>${esc(title(e))}</b><div><span>Members are signing up early. Sign-ups open to you in</span> <b class="cd" data-until="${esc(e.public_opens_at)}">${cdText(Date.parse(e.public_opens_at)-now)}</b></div><a href="../join/" target="_top">Upgrade for early access</a>`}));
   (d.ins||[]).filter(u=>fresh(u.created_at)).forEach(u=>items.push({k:"ins",key:"ins:"+u.id,at:Date.parse(u.created_at),html:`<span class="ntag gold">✉ <span>Chairman's Insider</span> · ${esc(u.month_label)}</span><b>${esc(u.title)}</b><a href="#insider" data-jump="insider">Read it</a>`}));
   (d.events||[]).filter(e=>e.listed!==false&&!(e.public_opens_at&&Date.parse(e.public_opens_at)>now)&&fresh(e.created_at)&&(!e.starts_at||Date.parse(e.starts_at)>now)).forEach(e=>items.push({k:"ev",key:"ev:"+e.id,at:Date.parse(e.created_at),
     html:`<span class="ntag">${e.is_monthly_meeting?"★ ":""}<span>New event</span></span><b>${esc(title(e))}</b>${e.starts_at?`<div>${esc(when(e.starts_at))}</div>`:""}<a href="#events" data-jump="events">Get tickets</a>`}));
@@ -1724,5 +1730,5 @@ addEventListener("lrc-lang",render);
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=bc376841"></script><script src="../assets/i18n.js?v=bc376841"></script>
+</script><script src="../assets/i18n-es.js?v=af7335ed"></script><script src="../assets/i18n.js?v=af7335ed"></script>
 </body></html>

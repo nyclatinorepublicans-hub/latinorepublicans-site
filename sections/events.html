@@ -144,7 +144,7 @@ drawEvents(EVENTS);
     const g=k=>(f.find(x=>x.type===k)||{}).value;return {date:g("year")+"-"+g("month")+"-"+g("day"),time:g("hour")+":"+g("minute")+" "+g("dayPeriod")};}
   function map(){const es=window.LRC_LANG==="es";
     return rows.map(r=>{const a=r.starts_at?parts(r.starts_at):null,b=r.ends_at?parts(r.ends_at):null;
-      return {featured:!!r.is_monthly_meeting,title:es&&r.title_es?r.title_es:r.title_en,type:r.is_monthly_meeting?"★ Monthly Meeting":(CAT[r.category]||(r.is_gala?"Gala":"Event")),date:a?a.date:"",time:a&&r.starts_at?a.time:"",end:b?b.time:"",
+      return {featured:!!r.is_monthly_meeting,title:es&&r.title_es?r.title_es:r.title_en,type:r.is_monthly_meeting?"★ Monthly Meeting":(CAT[r.category]||(r.is_gala?"Gala":"Event")),date:a?a.date:"",time:a&&r.starts_at?(a.time==="12:00 AM"?(es?"Hora por anunciar":"Time TBA"):a.time):"",end:b?b.time:"",
         place:[r.venue_name,r.location].filter(Boolean).join(" · ")||"",desc:(es?r.summary_es||r.summary_en:r.summary_en)||"",rsvp:"../account/#events"};});}
   fetch(SB+"/rest/v1/events?select=*&listed=eq.true&order=starts_at.asc.nullslast",{headers:{apikey:KEY}})
     .then(r=>r.ok?r.json():null).then(j=>{if(j&&j.length){rows=j;drawEvents(map());}}).catch(()=>{});
@@ -167,5 +167,5 @@ drawEvents(EVENTS);
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=bc376841"></script><script src="../assets/i18n.js?v=bc376841"></script>
+</script><script src="../assets/i18n-es.js?v=af7335ed"></script><script src="../assets/i18n.js?v=af7335ed"></script>
 </body></html>

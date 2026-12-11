@@ -46,11 +46,12 @@ h1{margin:0;line-height:0}
 .btn.gold{background:linear-gradient(180deg,var(--gold-hi,#f5d066),var(--gold,#d6a844));color:var(--navy,#052a4b);box-shadow:0 4px 0 #8a6118,0 14px 24px -12px rgba(214,168,68,.8)}
 .free{margin-top:22px;max-width:520px;padding:14px 16px 16px;border-radius:18px;background:rgba(5,42,75,.55);box-shadow:inset 0 0 0 1.5px rgba(214,168,68,.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .free .fh{margin:0;font-family:"Archivo","Arial Narrow",sans-serif;font-weight:900;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-hi,#f5d066)}
-.free .fd{margin:6px 0 12px;color:#e9eef6;font-size:15px;line-height:1.45}
+.free .fdate b{color:#fff}.free .fd{margin:6px 0 12px;color:#e9eef6;font-size:15px;line-height:1.45}
 .free .fb{display:flex;flex-wrap:wrap;gap:10px}.free .btn{padding:12px 20px;font-size:12.5px}
 @media (min-width:761px){
   .free{display:flex;align-items:center;flex-wrap:wrap;gap:10px 14px;margin-top:18px;max-width:640px;padding:10px 12px 10px 18px;border-radius:999px}
-  .free .fd{display:none}.free .fh{flex:1 1 auto;white-space:nowrap}
+  .free .fd{display:none}.free .fd.fdate{display:block;flex:1 1 100%;order:2;margin:0;font-size:14px}.free .fh{flex:1 1 auto;white-space:nowrap}
+  .free.promo{border-radius:22px}.free.promo .fb{order:3}
   .free .btn{padding:10px 16px;font-size:11.5px}
   .social{margin-top:18px}
   .content{padding-top:clamp(18px,4vh,48px);padding-bottom:25vh}
@@ -108,10 +109,11 @@ h1{margin:0;line-height:0}
       <a class="btn red" id="joinLink" href="../join/" target="_top">Join the Club</a>
       <a class="btn line" id="eventsLink" href="../#events" target="_top">Upcoming Events</a>
     </div>
-    <div class="free" aria-label="Free club account">
-      <p class="fh"><span class="star">📜</span> <span>Read our letter to the City Council</span></p>
-      <p class="fd">We're asking the Council to protect New Yorkers from being fired, disciplined or refused service over their politics. Create a free account to read the letter and get a ready-to-send letter for your own Council Member.</p>
-      <div class="fb"><a class="btn gold" href="https://www.latinorepublicans.org/account/?signup=1" target="_top">Create free account</a><a class="btn line" href="https://www.latinorepublicans.org/account/?signin=1" target="_top">Sign in</a></div>
+    <div class="free promo" aria-label="Inaugural Latino Heritage Celebration">
+      <p class="fh"><span class="star">★</span> <span>Inaugural Latino Heritage Celebration</span></p>
+      <p class="fd fdate"><b>Thu, Jan 21, 2027 · 6:30–9:30 PM</b> · <span>Lagos TSQ, 727 7th Ave, Times Square</span></p>
+      <p class="fd"><span>Tickets $75, or 2 for $100. Ticket holders get their first year of membership half off.</span></p>
+      <div class="fb"><a class="btn gold" href="https://www.latinorepublicans.org/account/#events" target="_top">Get tickets</a><a class="btn line" href="https://www.latinorepublicans.org/account/?signup=1" target="_top">Free account</a></div>
     </div>
     <div class="social" id="social"><span class="lbl">Follow us</span></div>
   </div>
@@ -708,5 +710,5 @@ function drawFireworksStep(){for(const b of bursts)for(const p of b.parts){p.x+=
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=bc376841"></script><script src="../assets/i18n.js?v=bc376841"></script>
+</script><script src="../assets/i18n-es.js?v=af7335ed"></script><script src="../assets/i18n.js?v=af7335ed"></script>
 </body></html>

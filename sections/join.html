@@ -52,6 +52,9 @@ h1{margin:12px 0 10px;font-family:"Archivo",sans-serif;font-weight:900;font-stre
 .lbl i{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--navy);color:var(--gold-hi);font-style:normal;font-size:13px;letter-spacing:0}
 
 /* tiers */
+.tkoffer{margin:0 0 14px;padding:12px 16px;border-radius:14px;background:#fff6dd;box-shadow:inset 0 0 0 1.5px #ecd28f;font-size:15px;line-height:1.45}.tkoffer b{color:#8a6118}.tkoffer.yes{background:#e8f6ea;box-shadow:inset 0 0 0 2px #3a9b55}.tkoffer.yes b{color:#1d6b35}
+#perSeg[hidden]{display:none!important}
+.tiers[style*="--n: 1"],.tiers[style*="--n:1"]{max-width:560px;margin-inline:auto}
 .tiers{min-width:0;min-inline-size:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(10px,1.6vw,18px);border:0;margin:0 0 clamp(22px,3vw,30px);padding:0}
 .tier{position:relative;display:flex;flex-direction:column;min-width:0;cursor:pointer;border-radius:18px;background:#fff;padding:20px 18px 18px;
   box-shadow:0 0 0 2px #e4d7bd,0 6px 0 #e4d7bd;transition:transform .2s,box-shadow .2s}
@@ -101,7 +104,6 @@ h1{margin:12px 0 10px;font-family:"Archivo",sans-serif;font-weight:900;font-stre
 .spon-who{margin:0 0 14px;font-style:italic;font-size:15px;line-height:1.5;color:#dfe8f4}
 .spon .price{color:#fff;margin-bottom:16px}.spon .price span{color:var(--gold-hi)}
 .spon .go{text-decoration:none}
-.spon-see{display:inline-block;margin:14px 0 0;font:800 13px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#f5d066;text-decoration:none;border-bottom:2px solid rgba(245,208,102,.5)}.spon-see:hover{border-color:#f5d066}
 .spon-q{margin:14px 0 0;font-size:13px;color:#b8c7da}.spon-q a{color:var(--gold-hi)}
 .spon-perks{list-style:none;margin:0;padding:0;display:grid;gap:10px}
 .spon-perks li{position:relative;padding:12px 14px 12px 44px;border-radius:14px;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 1px rgba(245,208,102,.3);font-size:15px;line-height:1.4}
@@ -212,7 +214,8 @@ h1{margin:12px 0 10px;font-family:"Archivo",sans-serif;font-weight:900;font-stre
 
     <div style="height:clamp(18px,2.6vw,26px)"></div>
     <p class="lbl"><i>3</i>Choose your membership</p>
-    <div class="seg" id="perSeg" role="radiogroup" aria-label="How often to pay"></div>
+    <div class="seg" id="perSeg" role="radiogroup" aria-label="How often to pay" hidden></div>
+    <p class="tkoffer" id="tkOffer"><b>🎟 <span>Ticket holder offer</span></b> <span>Bought a ticket to the Inaugural Latino Heritage Celebration? Your first year is half off ($25). Use the same email and it's applied automatically.</span></p>
     <fieldset class="tiers" id="tiers"><legend style="position:absolute;left:-9999px">Membership level</legend></fieldset>
 
     <p class="secure" style="justify-content:center;margin-top:16px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v13h14V9zm-8 0V7a3 3 0 0 1 6 0v2z"/></svg>Secure checkout by Stripe. Name and card on the next screen.</p>
@@ -220,33 +223,7 @@ h1{margin:12px 0 10px;font-family:"Archivo",sans-serif;font-weight:900;font-stre
     <p class="note" id="note"></p>
   </form>
 
-  <section class="spon" id="sponsor" aria-labelledby="sponTitle">
-    <div class="spon-l">
-      <span class="eyebrow">For organizations &amp; businesses</span>
-      <h2 id="sponTitle">Corporate Sponsorship</h2>
-      <p class="spon-who">Political parties, organizations and businesses that want to stand with New York’s Latino community.</p>
-      <div class="seg dark" id="sponSeg" role="radiogroup" aria-label="How often to pay"></div>
-      <div class="price" id="sponPrice"></div><p class="yr lt" id="sponYear"></p>
-      <a class="go" id="sponBtn" href="#" target="_top">Become a Sponsor <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.2 5.3l1.4-1.4L22.7 12l-8.1 8.1-1.4-1.4 5.7-5.7H1.5v-2h17.4z"/></svg></a>
-      <a class="spon-see" href="../sponsors/" target="_top">See our sponsors →</a>
-      <p class="spon-q">Questions? Email <a id="sponMail" href="#" target="_top">contact@latinorepublicans.org</a></p>
-    </div>
-    <div class="spon-r">
-    <p class="spon-h">How we say thank you</p>
-    <ul class="spon-perks">
-      <li>★ <b>Ambassador membership for you and your spouse or partner:</b> every Ambassador benefit, with full voting rights</li>
-      <li>Your name, logo and link on our Sponsors page while you sponsor</li>
-      <li>A thank-you from the podium at club meetings and forums</li>
-      <li>Your name and logo on our thank-you sign at events and in printed programs</li>
-      <li id="sponPromo" class="gp">★ <b>Promotion:</b> six reserved seats at our Inaugural Gala (one-time, annual sponsorships only)</li>
-      <li>A thank-you post on our Instagram, X, Facebook and YouTube</li>
-    </ul>
-    <div class="spon-rules">
-      <p><b>Who becomes a member.</b> The sponsorship includes Ambassador membership, with voting rights, for the person who pays it (the principal) and one spouse or partner. It does not make anyone else at the business (other owners, employees or members) part of the club; they can join on their own.</p>
-      <p><b>A thank-you, not a marketing service.</b> Sponsors receive a thank-you acknowledgment of their support. The club does not sell advertising, marketing services, endorsements or comparisons with other businesses.</p>
-    </div>
-    </div>
-  </section>
+
  </div>
 </div>
 <script>
@@ -259,33 +236,13 @@ h1{margin:12px 0 10px;font-family:"Archivo",sans-serif;font-weight:900;font-stre
    same as Stripe so nobody is surprised at checkout.
    ===================================================================== */
 const TIERS = [
-  { id:"young", name:"Young Leader", tag:"The next generation starts here.",
-    prices:{year:40,semiannual:22,quarter:12,month:4.3},
-    perks:["Ages 18\u201325","Attend member meetings","General member voting rights","Young Leaders mentorship track","Official club pin"],
-    links:{year:"https://buy.stripe.com/fZu5kE1waa6JfKU4ezasg0k",semiannual:"https://buy.stripe.com/3cI7sM7UyceR9mw7qLasg0g",quarter:"https://buy.stripe.com/bJeeVeb6K4Mp56g9yTasg0e",month:"https://buy.stripe.com/5kQ7sMfn0diV7eodP9asg0b"} },
-  { id:"member", name:"Member", tag:"Your seat at the table.", selected:true,
-    prices:{year:60,semiannual:33,quarter:18,month:6.5},
-    perks:["Support the club","Attend member meetings","General member voting rights","Official club pin"],
-    links:{year:"https://buy.stripe.com/fZu8wQgr46Ux2Y8cL5asg0c",semiannual:"https://buy.stripe.com/9B6cN6a2G0w98iscL5asg0a",quarter:"https://buy.stripe.com/28E8wQgr4baNcyIdP9asg0n",month:"https://buy.stripe.com/9B614o6QubaN8isfXhasg09"} },
-  { id:"patriot", name:"Patriot", tag:"All in for the club.", promo:2,
-    prices:{year:120,semiannual:66,quarter:36,month:13},
-    perks:["Everything in Member","Free admission to workshops","Discounts on special events","Access to members-only club merch","The club app on your phone","Early access to event sign-ups","Printable membership certificate","Founding Member badge when you join before the Inaugural Gala"],
-    links:{year:"https://buy.stripe.com/eVqaEY3EibaN6ak12nasg07",semiannual:"https://buy.stripe.com/fZu5kEeiW92FdCM7qLasg03",quarter:"https://buy.stripe.com/aFaaEY0s62EheGQ7qLasg01",month:"https://buy.stripe.com/dRmaEYfn0fr3cyIdP9asg05"} },
-  { id:"embajador", name:"Ambassador", tag:"Carry the flag.", promo:4,
-    prices:{year:300,semiannual:165,quarter:90,month:32.5},
-    perks:["Everything in Patriot","Preferred seating at events (when applicable)","Gold member card in the club app","Chairman's Insider: monthly behind-the-scenes updates","Your name in our event programs","Yearly roundtable with the board","Automatic upgrades: every new club app feature, portal tool and partner benefit as it launches"],
-    links:{year:"https://buy.stripe.com/4gM28scaO7YB0Q03avasg04",semiannual:"https://buy.stripe.com/9B6bJ27Uy2Eh9mwaCXasg02",quarter:"https://buy.stripe.com/bJebJ2gr492F7eo12nasg00",month:"https://buy.stripe.com/00wbJ26Qufr3eGQcL5asg0d"} }
+  { id:"member", name:"Club Membership", tag:"One membership. Your seat at the table.", selected:true,
+    prices:{year:50},
+    perks:["General member voting rights","Attend member meetings","Official club pin","The club app on your phone","Early access to event sign-ups","Printable membership certificate","Founding Member badge when you join before the Inaugural Latino Heritage Celebration"] }
 ];
-/* Billing periods. Annual is the best value; Inaugural Gala seats are a one-time PROMOTION that comes with annual plans only. */
-const PERIODS = [
-  {id:"year",label:"Annual",per:"/ year",months:12,best:true},
-  {id:"semiannual",label:"Every 6 months",per:"/ 6 months",months:6},
-  {id:"quarter",label:"Quarterly",per:"/ quarter",months:3},
-  {id:"month",label:"Monthly",per:"/ month",months:1}];
-const PROMO_BY = "December 31";        /* gala promotion: join on an annual plan by this date */
-/* Corporate Sponsorship (live links) */
-const SPONSOR = {prices:{year:2500,semiannual:1375,quarter:750,month:270},
-  links:{year:"https://buy.stripe.com/4gMcN63Eifr3gOY6mHasg0h",semiannual:"https://buy.stripe.com/4gMaEY8YC1Ad2Y8cL5asg08",quarter:"https://buy.stripe.com/cNicN65Mq3IlcyI3avasg06",month:"https://buy.stripe.com/aFaeVe7UyceR9mwaCXasg0f"}};
+/* Dues are charged by the join-membership function on the club server ($50 a year; ticket holders: first year half off). */
+const PERIODS = [{id:"year",label:"Annual",per:"/ year",months:12,best:true}];
+const JOIN_FN = "https://ccfcvzmnaeasfiigtnvz.supabase.co/functions/v1/join-membership";
 const CONTACT = "contact@latinorepublicans.org";
 const NOTE = "Dues are not tax deductible as charitable contributions for federal income tax purposes. Paid for by NYC Latino Republican Club Inc.";
 /* ===================================================================== */
@@ -334,22 +291,13 @@ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',
 const svg=(n,label)=>flagSVG(FLAGS[n],label||n);
 
 
-const ABBR={};NAMES.forEach(n=>{ABBR[n]=n.replace(/[^A-Za-z]/g,'').slice(0,12);});
+const ABBR={};NAMES.forEach(n=>{ABBR[n]=n.replace(/[^A-Za-z]/g,'');}); /* full names: the payment handler maps them to flags */
 
 const tiersEl=document.getElementById('tiers');
 let per="year",sper="year";
 const money=n=>'$'+(n%1?n.toFixed(2):n.toLocaleString('en-US'));/* $4.30, $32.50, $2,500 */
 const perOf=id=>PERIODS.find(p=>p.id===id);
 const segHTML=(name,cur)=>PERIODS.map(p=>'<button type="button" role="radio" aria-checked="'+(p.id===cur)+'" data-'+name+'="'+p.id+'">'+esc(p.label)+(p.best?' <i>Best value</i>':'')+'</button>').join('');
-function paintSponsor(){const P=perOf(sper),v=SPONSOR.prices[sper];
-  document.getElementById('sponPrice').innerHTML='<b>'+money(v)+'</b><span>'+esc(P.per)+'</span>';
-  document.getElementById('sponYear').textContent=sper==='year'?'Best value':'= '+money(v*12/P.months)+' a year';
-  document.getElementById('sponBtn').href=SPONSOR.links[sper];
-  document.getElementById('sponSeg').innerHTML=segHTML('sper',sper);
-  document.getElementById('sponPromo').classList.toggle('off',sper!=='year');}
-document.getElementById('sponSeg').addEventListener('click',e=>{const b=e.target.closest('[data-sper]');if(!b)return;sper=b.dataset.sper;paintSponsor();});
-paintSponsor();
-{const m=document.getElementById('sponMail');m.href='mailto:'+CONTACT+'?subject='+encodeURIComponent('Corporate Sponsorship');}
 function paintTiers(){const P=perOf(per),keep=(document.querySelector('input[name=tier]:checked')||{}).value;
  document.getElementById('perSeg').innerHTML=segHTML('per',per);
  tiersEl.querySelectorAll('.tier').forEach(x=>x.remove());
@@ -367,7 +315,15 @@ document.getElementById('perSeg').addEventListener('click',e=>{const b=e.target.
 tiersEl.addEventListener('click',e=>{const b=e.target.closest('.pay');if(!b)return;e.preventDefault();
   const r=tiersEl.querySelector('input[value="'+b.dataset.id+'"]');r.checked=true;syncTotal();checkout();});
 tiersEl.style.setProperty('--n',TIERS.length);
-document.getElementById('note').textContent="Renews automatically each billing period. Cancel or change your plan anytime from your club profile. If a payment doesn't go through, you have 7 days to update your card before member benefits pause. Inaugural Gala seats are a one-time promotion for annual plans only. "+NOTE;
+/* ticket holders: first year half off */
+let holder=false;
+async function checkHolder(){const em=document.getElementById('email').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em))return;
+  try{const r=await fetch(JOIN_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:em,action:'check'})});const j=await r.json();
+    holder=!!j.ticket_holder;const o=document.getElementById('tkOffer');o.classList.toggle('yes',holder);
+    if(holder)o.innerHTML='<b>🎟 '+(window.LRC_LANG==='es'?'¡Tienes entrada!':'You have a ticket!')+'</b> '+(window.LRC_LANG==='es'?'Tu primer año de membresía cuesta $25 (50% de descuento). Se renueva a $50 al año.':'Your first year of membership is $25 (half off). Renews at $50 a year.');
+    tiersEl.querySelectorAll('.pay').forEach(b=>{b.firstChild.textContent=holder?'Join for $25 ':'Join for $50 ';});}catch(e){}}
+document.getElementById('email').addEventListener('change',checkHolder);document.getElementById('email').addEventListener('blur',checkHolder);
+document.getElementById('note').textContent="$50 a year, renews automatically each year. Cancel anytime from your club profile. If a payment doesn't go through, you have 7 days to update your card before member benefits pause. Inaugural Gala seats are a one-time promotion for annual plans only. "+NOTE;
 
 /* "Where are you representing?" tiles: USA, every flag, Other */
 const slug=n=>n.toLowerCase().replace(/[^a-z]+/g,'-').replace(/^-|-$/g,'');
@@ -485,13 +441,19 @@ function checkout(){
   const first=(!chosen?document.querySelector('.rp'):null)||document.querySelector('.field.bad input,.field.bad select')||(!ok?document.getElementById('agree'):null);
   if(first){first.focus({preventScroll:true});first.scrollIntoView({block:'center',behavior:'smooth'});return;}
   step(3);
-  const t=tier(),soon=document.getElementById('soon');t.link=t.links[per];
-  if(!t.link){soon.innerHTML='Online dues open soon. To join today, email <a href="mailto:'+CONTACT+'?subject='+encodeURIComponent('Membership: '+t.name)+'" target="_top">'+CONTACT+'</a> and we’ll get you set up.';soon.classList.add('show');return;}
+  const soon=document.getElementById('soon');soon.classList.remove('show');
   const code=chosen==='United States'?'USA':chosen==='Other'?'Other-'+(otherCode?otherCode.replace(/[^A-Z]/g,''):'')+'-'+h.replace(/[^A-Za-z]+/g,'').slice(0,24):ABBR[chosen];
-  const ref=[t.id,boro,code].join('_');
-  const u=t.link+(t.link.includes('?')?'&':'?')+'prefilled_email='+encodeURIComponent(email)+'&client_reference_id='+encodeURIComponent(ref)+(window.LRC_LANG==='es'?'&locale=es':'');
-  document.querySelectorAll('.pay').forEach(x=>x.setAttribute('aria-busy','true'));
-  try{window.top.location.href=u;}catch(err){window.open(u,'_top');}
+  const ref=['member',boro,code].join('_');
+  const btns=document.querySelectorAll('.pay');btns.forEach(x=>x.setAttribute('aria-busy','true'));
+  const es=window.LRC_LANG==='es';
+  fetch(JOIN_FN,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,ref,lang:es?'es':'en'})})
+    .then(r=>r.json()).then(j=>{
+      if(j.url){try{window.top.location.href=j.url;}catch(err){window.open(j.url,'_top');}return;}
+      btns.forEach(x=>x.removeAttribute('aria-busy'));
+      soon.innerHTML=j.error==='already_member'?(es?'Ya eres miembro con este correo. <a href="../account/" target="_top">Abre tu perfil</a>.':'You\u2019re already a member with this email. <a href="../account/" target="_top">Open your profile</a>.')
+        :(es?'No pudimos abrir el pago. Intenta de nuevo o escribe a ':'We couldn\u2019t open checkout. Try again, or email ')+'<a href="mailto:'+CONTACT+'" target="_top">'+CONTACT+'</a>.';
+      soon.classList.add('show');})
+    .catch(()=>{btns.forEach(x=>x.removeAttribute('aria-busy'));soon.innerHTML=(es?'Revisa tu conexión e intenta de nuevo.':'Check your connection and try again.');soon.classList.add('show');});
 }
 </script>
 <script>
@@ -510,5 +472,5 @@ function checkout(){
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=bc376841"></script><script src="../assets/i18n.js?v=bc376841"></script>
+</script><script src="../assets/i18n-es.js?v=af7335ed"></script><script src="../assets/i18n.js?v=af7335ed"></script>
 </body></html>

@@ -1007,6 +1007,11 @@ window.LRC_ES={
 "On the waitlist": "En la lista de espera",
 "on waitlist": "en lista de espera",
 "Waitlist open": "Lista de espera abierta",
-"Waitlist while sign-ups are closed": "Lista de espera mientras las inscripciones están cerradas"
+"Waitlist while sign-ups are closed": "Lista de espera mientras las inscripciones están cerradas",
+"Promotion: your ticket + a year of club membership for $100.": "Promoción: tu entrada + un año de membresía del club por $100.",
+"Tickets alone are $75.": "Solo la entrada: $75.",
+"★ Promotion: ticket + a year of club membership for $100": "★ Promoción: entrada + un año de membresía del club por $100",
+"buy your ticket, then join with the same email for $25": "compra tu entrada y luego únete con el mismo correo por $25",
+"January 21, 2027 · 6:30–9:30 PM · Lagos TSQ, Times Square. Promotion: your ticket + a year of club membership for $100 (tickets alone $75).": "21 de enero de 2027 · 6:30–9:30 PM · Lagos TSQ, Times Square. Promoción: tu entrada + un año de membresía del club por $100 (solo la entrada: $75)."
 };
 window.LRC_ES_COUNTRIES={"Mexico": "México", "Guatemala": "Guatemala", "El Salvador": "El Salvador", "Honduras": "Honduras", "Nicaragua": "Nicaragua", "Costa Rica": "Costa Rica", "Panama": "Panamá", "Cuba": "Cuba", "Dominican Republic": "República Dominicana", "Dom. Rep.": "Rep. Dom.", "Puerto Rico": "Puerto Rico", "Haiti": "Haití", "Colombia": "Colombia", "Venezuela": "Venezuela", "Ecuador": "Ecuador", "Peru": "Perú", "Bolivia": "Bolivia", "Chile": "Chile", "Argentina": "Argentina", "Uruguay": "Uruguay", "Paraguay": "Paraguay", "Brazil": "Brasil", "Spain": "España", "United States": "Estados Unidos", "the United States": "Estados Unidos", "USA": "EE. UU."};

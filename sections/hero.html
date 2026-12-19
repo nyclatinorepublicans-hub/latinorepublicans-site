@@ -77,7 +77,35 @@ h1{margin:0;line-height:0}
   .soc{width:46px;height:46px}
   .soc svg{width:21px;height:21px}
 }
-@media (prefers-reduced-motion:reduce){.soc,.btn{transition:none}}
+/* big ticket button: phones only (desktop keeps the button row inside the card) */
+.tix{display:none}
+@keyframes tixGlow{0%,100%{box-shadow:0 5px 0 #8a6118,0 0 0 0 rgba(245,208,102,.55),0 16px 28px -10px rgba(245,208,102,.9)}50%{box-shadow:0 5px 0 #8a6118,0 0 0 10px rgba(245,208,102,0),0 16px 28px -10px rgba(245,208,102,.9)}}
+@media (max-width:760px){
+  .content{padding-top:30px}
+  .eyebrow{font-size:11.5px;margin-bottom:10px}
+  .ttl{width:min(100%,300px)}
+  .tag{margin-top:10px;font-size:16px}
+  .btns{display:none}
+  .free.promo{margin-top:18px;padding:16px 14px 12px;background:rgba(3,22,44,.82);box-shadow:inset 0 0 0 2px var(--gold-hi,#f5d066),0 18px 40px -18px rgba(0,0,0,.9)}
+  .free.promo .fh{font-size:15px;letter-spacing:.1em;line-height:1.25}
+  .free.promo .fd.fdate{font-size:14px;margin:4px 0 12px}
+  .tix{display:flex;align-items:center;justify-content:center;gap:12px;width:100%;box-sizing:border-box;padding:15px 18px;border-radius:16px;text-decoration:none;
+    background:linear-gradient(180deg,#ffe58f 0%,#f5d066 45%,#d6a844 100%);color:#052a4b;animation:tixGlow 2.2s ease-in-out infinite;transition:transform .15s}
+  .tix:active{transform:translateY(3px)}
+  .tix:focus-visible{outline:3px solid #fff;outline-offset:3px}
+  .tix .tx{display:flex;flex-direction:column;align-items:center;line-height:1.1}
+  .tix b{font-family:"Archivo","Arial Narrow",sans-serif;font-weight:900;font-size:22px;letter-spacing:.06em;text-transform:uppercase}
+  .tix small{margin-top:3px;font-family:"Archivo","Arial Narrow",sans-serif;font-weight:800;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:#3a2a05}
+  .tix svg{flex:none;width:26px;height:26px}
+  .free.promo .plist{margin:12px 0 6px}
+  .free.promo .fb .btn.gold{display:none}
+  .free.promo .fb{justify-content:center}
+  .free.promo .fb .btn.line{background:none;box-shadow:none;padding:6px 4px;font-size:11.5px;letter-spacing:.08em;color:#cfdcec;text-decoration:underline;text-underline-offset:3px;backdrop-filter:none;-webkit-backdrop-filter:none}
+  .social{margin-top:16px}
+}
+@media (max-width:400px){.tix{gap:8px;padding:14px 12px}.tix b{font-size:19px;letter-spacing:.04em;white-space:nowrap}.tix small{font-size:11.5px}.tix svg{width:22px;height:22px}.ttl{width:min(100%,270px)}.plist .off{font-size:10px;letter-spacing:.05em;white-space:nowrap}.plist li{padding:6px 9px}}
+@media (max-width:760px) and (max-height:700px){.ttl{width:min(100%,250px)}.tag{display:none}.content{padding-top:20px}}
+@media (prefers-reduced-motion:reduce){.soc,.btn,.tix{transition:none;animation:none}}
 </style><style id="wix-mobile-fit">html{-webkit-text-size-adjust:100%;text-size-adjust:100%}html,body{max-width:100%;overflow-x:hidden}</style>
 </head>
 <body>
@@ -119,6 +147,7 @@ h1{margin:0;line-height:0}
     <div class="free promo" aria-label="Inaugural Latino Heritage Celebration">
       <p class="fh"><span class="star">★</span> <span>Inaugural Latino Heritage Celebration</span></p>
       <p class="fd fdate"><b>Thu, Jan 21 · 6:30–9:30 PM</b> · <span>Lagos TSQ, Times Square</span></p>
+      <a class="tix" href="https://www.latinorepublicans.org/tickets/?event=gala-2027" target="_top"><span class="tx"><b>Get your tickets</b><small><span>From $75</span> · <span>Thu, Jan 21</span></small></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="plist">
         <li><span>Ticket only</span><b>$75</b></li>
         <li class="best"><span class="pl"><span>Ticket + 1 year of membership</span><i class="off"><span>Membership 50% off</span> · <span>save $25</span></i></span><b>$100</b></li>
@@ -720,5 +749,5 @@ function drawFireworksStep(){for(const b of bursts)for(const p of b.parts){p.x+=
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=fae065ca"></script><script src="../assets/i18n.js?v=fae065ca"></script>
+</script><script src="../assets/i18n-es.js?v=306ac8a2"></script><script src="../assets/i18n.js?v=306ac8a2"></script>
 </body></html>

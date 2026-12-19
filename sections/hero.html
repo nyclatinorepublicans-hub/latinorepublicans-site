@@ -71,7 +71,7 @@ h1{margin:0;line-height:0;width:100%;display:flex;justify-content:center}
 .plist li.best .off,.plist li.best .off span{color:#0b2540;font-weight:900}
 .plist li.best{background:rgba(214,168,68,.22);box-shadow:inset 0 0 0 1.5px #d6a844}.plist li.best span{color:#f5d066;font-weight:700}.plist li.best b{color:#f5d066}
 .free .fb{grid-area:fb;display:flex;justify-content:center}
-.tix{grid-area:tix;max-width:330px;min-width:0;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 22px;border-radius:16px;text-decoration:none;
+.tix{grid-area:tix;justify-self:center;max-width:330px;min-width:0;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 22px;border-radius:16px;text-decoration:none;
   background:linear-gradient(180deg,#ffe58f 0%,#f5d066 45%,#d6a844 100%);color:#052a4b;animation:tixGlow 2.2s ease-in-out infinite;transition:transform .15s}
 .tix:hover{transform:translateY(-2px)}.tix:active{transform:translateY(3px)}
 .tix:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -99,9 +99,13 @@ h1{margin:0;line-height:0;width:100%;display:flex;justify-content:center}
   .flags{max-width:none}
   .rule{margin:0 8px}
   .base{padding:14px 16px 40px}
-  .free.promo{grid-template-columns:1fr;grid-template-areas:"fh" "fd" "tix" "pl" "fb";gap:4px;padding:16px 14px 8px}
+  .free.promo{grid-template-columns:minmax(0,1fr);grid-template-areas:"fh" "fd" "tix" "pl" "fb";gap:4px;padding:16px 14px 8px}
   .free .fh{font-size:15px;line-height:1.25}
-  .tix{margin:10px 0 4px}
+  .tix{margin:10px 0 4px;max-width:none;width:100%;justify-self:stretch}
+  .tix b,.tix small{white-space:normal;text-align:center}
+  .tix .tx{min-width:0}
+  .plist .off{white-space:normal}
+  .plist li,.plist .pl{min-width:0}
   .plist{flex-direction:column;flex-wrap:nowrap}
   .plist li{justify-content:space-between}.plist li b{font-size:17px}
   .foot{flex-direction:column;gap:12px}
@@ -231,5 +235,5 @@ if(reduce) document.querySelectorAll('.ttl animateTransform').forEach(a=>a.remov
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=71b5645a"></script><script src="../assets/i18n.js?v=71b5645a"></script>
+</script><script src="../assets/i18n-es.js?v=603c5318"></script><script src="../assets/i18n.js?v=603c5318"></script>
 </body></html>

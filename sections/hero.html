@@ -59,7 +59,7 @@ h1{margin:0;line-height:0;width:100%;display:flex;justify-content:center}
 .btn.gold{display:none}
 .btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
 /* event card */
-.free.promo{width:min(100%,760px);display:grid;grid-template-columns:1fr auto;grid-template-areas:"fh tix" "fd tix" "pl tix" "fb fb";gap:4px 18px;align-items:center;
+.free.promo{width:min(100%,760px);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"fh tix" "fd tix" "pl tix" "fb fb";gap:4px 18px;align-items:center;
   padding:14px 16px 8px 20px;border-radius:18px;background:rgba(5,16,38,.82);box-shadow:inset 0 0 0 2px var(--gold-hi),0 18px 40px -18px rgba(0,0,0,.9)}
 .free .fh{grid-area:fh;margin:0;font-family:"Archivo","Arial Narrow",sans-serif;font-weight:900;font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-hi)}
 .free .fd{grid-area:fd;margin:0;color:#e9eef6;font-size:14px}.free .fdate b{color:#fff}
@@ -71,7 +71,7 @@ h1{margin:0;line-height:0;width:100%;display:flex;justify-content:center}
 .plist li.best .off,.plist li.best .off span{color:#0b2540;font-weight:900}
 .plist li.best{background:rgba(214,168,68,.22);box-shadow:inset 0 0 0 1.5px #d6a844}.plist li.best span{color:#f5d066;font-weight:700}.plist li.best b{color:#f5d066}
 .free .fb{grid-area:fb;display:flex;justify-content:center}
-.tix{grid-area:tix;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 22px;border-radius:16px;text-decoration:none;
+.tix{grid-area:tix;max-width:330px;min-width:0;text-align:center;display:flex;align-items:center;justify-content:center;gap:12px;padding:16px 22px;border-radius:16px;text-decoration:none;
   background:linear-gradient(180deg,#ffe58f 0%,#f5d066 45%,#d6a844 100%);color:#052a4b;animation:tixGlow 2.2s ease-in-out infinite;transition:transform .15s}
 .tix:hover{transform:translateY(-2px)}.tix:active{transform:translateY(3px)}
 .tix:focus-visible{outline:3px solid #fff;outline-offset:3px}
@@ -231,5 +231,5 @@ if(reduce) document.querySelectorAll('.ttl animateTransform').forEach(a=>a.remov
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=532a990e"></script><script src="../assets/i18n.js?v=532a990e"></script>
+</script><script src="../assets/i18n-es.js?v=d9efd465"></script><script src="../assets/i18n.js?v=d9efd465"></script>
 </body></html>

@@ -1019,7 +1019,7 @@ window.LRC_ES={
 "Ticket + 1 year of membership": "Entrada + 1 año de membresía",
 "Membership 50% off": "Membresía 50% de descuento",
 "save $25": "ahorra $25",
-"Get your tickets": "Consigue tus entradas",
+"Get your tickets": "Comprar entradas",
 "No account needed to buy. Takes about a minute.": "No necesitas cuenta para comprar. Toma un minuto.",
 "★ Inaugural Event": "★ Evento inaugural",
 "How many tickets?": "¿Cuántas entradas?",
@@ -1062,6 +1062,7 @@ window.LRC_ES={
 "Mark handed in": "Marcar entregado",
 "Undo": "Deshacer",
 "From $75": "Desde $75",
-"Est. 2026": "Fundado en 2026"
+"Est. 2026": "Fundado en 2026",
+"Thu, Jan 21": "Jue, 21 de enero"
 };
 window.LRC_ES_COUNTRIES={"Mexico": "México", "Guatemala": "Guatemala", "El Salvador": "El Salvador", "Honduras": "Honduras", "Nicaragua": "Nicaragua", "Costa Rica": "Costa Rica", "Panama": "Panamá", "Cuba": "Cuba", "Dominican Republic": "República Dominicana", "Dom. Rep.": "Rep. Dom.", "Puerto Rico": "Puerto Rico", "Haiti": "Haití", "Colombia": "Colombia", "Venezuela": "Venezuela", "Ecuador": "Ecuador", "Peru": "Perú", "Bolivia": "Bolivia", "Chile": "Chile", "Argentina": "Argentina", "Uruguay": "Uruguay", "Paraguay": "Paraguay", "Brazil": "Brasil", "Spain": "España", "United States": "Estados Unidos", "the United States": "Estados Unidos", "USA": "EE. UU."};

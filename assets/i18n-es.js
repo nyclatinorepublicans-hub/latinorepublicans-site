@@ -1,5 +1,8 @@
 /* Spanish text for the club site: English on the left, Spanish on the right. */
 window.LRC_ES={
+"Your nation gets a point": "Tu nación suma un punto",
+"in the Nations Challenge once your account is created.": "en el Reto de las Naciones cuando crees tu cuenta.",
+"See the standings": "Ver la tabla",
 "Home": "Inicio",
 "About Us": "Nosotros",
 "Events": "Eventos",

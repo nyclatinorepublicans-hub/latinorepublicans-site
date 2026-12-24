@@ -59,6 +59,24 @@ select:focus,input:focus{border-color:var(--gold);outline:0}
 .total .tl{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font:800 13px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--gold-hi)}
 .total .tl b{font:900 26px "Archivo",sans-serif;letter-spacing:0;color:#fff}
 .total .bd{margin-top:4px;font-size:13.5px;color:#cfdcec}
+.upflags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px;padding:2px}
+@media (min-width:560px){.upflags{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.upflags .uf{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border:0;border-radius:10px;background:#f4f6fa;box-shadow:inset 0 0 0 1.5px #dde3ec;cursor:pointer;font:inherit;font-size:11px;line-height:1.15;color:#0d2238;text-align:center;text-transform:none;letter-spacing:0}
+.upflags .uf img{width:36px;height:24px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.upflags .uf.on{background:#fff3cf;box-shadow:inset 0 0 0 2.5px #c8952f;font-weight:700}
+.upflags .uf.other .q{display:grid;place-items:center;width:36px;height:24px;border-radius:3px;background:#052a4b;color:#f5d066;font-weight:900;font-size:15px}
+.upother{margin-top:8px;padding:8px;border-radius:12px;background:#f4f6fa;box-shadow:inset 0 0 0 1.5px #dde3ec}
+.upother input{margin:0 0 8px}
+.uplist{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:2px;-webkit-overflow-scrolling:touch}
+.uplist .ul{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:#fff;font:inherit;font-size:15px;color:#0d2238;text-align:left;cursor:pointer}
+.uplist .ul img{width:30px;height:20px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:0 0 auto}
+.uplist .ul span{flex:1}.uplist .ul.on{background:#fff3cf;font-weight:700}.uplist .ul b{color:#8a6118}
+.nchal{margin:16px 0 0;padding:14px;border-radius:14px;background:linear-gradient(180deg,#0b3d6b,#052a4b);color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+.nchal .nt{display:block;font:900 15px "Archivo",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold-hi)}
+.nchal p{margin:4px 0 0;font-size:14px;line-height:1.45;color:#dfe7f2}.nchal a{color:var(--gold-hi);font-weight:700}
+.nchal .upflags .uf{background:#fff}
+.nchal .lbl{margin:12px 0 4px;color:#fff}.nchal .lbl .opt{color:#b9cbe0;font-weight:600;letter-spacing:.04em;text-transform:none}
+.nchal .picked{margin:8px 0 0;font-size:13.5px;color:var(--gold-hi);min-height:1em}
 .empty{text-align:center;color:#dfe7f2}
 .hide{display:none}
 </style></head>
@@ -78,6 +96,17 @@ select:focus,input:focus{border-color:var(--gold);outline:0}
     <select id="qty"></select>
     <label for="email">Your email</label>
     <input id="email" type="email" autocomplete="email" inputmode="email" placeholder="you@email.com" required>
+    <div class="nchal" id="nchal" hidden>
+      <span class="nt" id="nchT">🏆 Nations Challenge</span>
+      <p id="nchP">Every ticket holder with a club account counts for the nation they represent. The nation with the most attendees wins a theme-night party at the club. <a href="../nations/" target="_top" id="nchL">See the standings</a></p>
+      <label class="lbl" id="upFlagLbl"><span id="nchQ">Which nation do you represent?</span> <span class="opt" id="nchO">(tap up to 3 if you're mixed)</span></label>
+      <div class="upflags" id="upFlags" role="group" aria-labelledby="upFlagLbl"></div>
+      <div class="upother" id="upOther" hidden>
+        <input id="upSearch" type="search" placeholder="Search your country" autocomplete="off" aria-label="Search your country">
+        <div class="uplist" id="upList" role="listbox" aria-label="All countries"></div>
+      </div>
+      <p class="picked" id="picked" aria-live="polite"></p>
+    </div>
     <label class="addon" id="addonBox" hidden><input type="checkbox" id="addMem"><span class="at"><b id="addT">Add 1 year of club membership</b><i class="off" id="addOff">Membership 50% off · save $25</i><span class="fine" id="addFine">Becomes active with your ticket. Renews at $50/year; cancel anytime.</span></span><span class="ap"><span id="addP">+$25</span><s>$50</s></span></label>
     <div class="total" aria-live="polite"><div class="tl"><span id="totL">Total</span><b id="tot">$75</b></div><div class="bd" id="totBd"></div></div>
     <p class="note"><b>Important:</b> <span>use this same email when you create your free club account. That's where your QR-code tickets will appear.</span></p>
@@ -92,6 +121,7 @@ select:focus,input:focus{border-color:var(--gold);outline:0}
     <p class="meta"><span>Your tickets are saved under</span> <b id="doneEmail"></b>.</p>
     <ol class="steps">
       <li><i>1</i><span><b>Create your free club account</b> <span>with that same email (or sign in if you already have one).</span></span></li>
+      <li id="doneNli" hidden><i>★</i><span id="doneN"><b>Your nation gets a point</b> <span>in the Nations Challenge once your account is created.</span> <a href="../nations/" target="_top">See the standings</a></span></li>
       <li><i>2</i><span><span>Open</span> <b>My Tickets</b> <span>in your profile to see your QR codes. Show them at the door.</span></span></li>
       <li><i>3</i><span id="doneM3"><span>Want a year of club membership? With your ticket it's</span> <b>$25</b> <span>instead of $50.</span></span></li>
     </ol>
@@ -108,6 +138,8 @@ const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const money=c=>"$"+(c/100).toLocaleString("en-US",{minimumFractionDigits:c%100?2:0});
 /* events with a membership bundle: ticket + first year of dues half off ($25) */
 const BUNDLE={"gala-2027":2500};
+/* events in the Nations Challenge (buyers pick the nation they represent) */
+const NCH={"gala-2027":1};
 let q;try{q=new URLSearchParams((window.top||window).location.search);}catch(e){q=new URLSearchParams(location.search);}
 let ev=null;
 
@@ -120,7 +152,7 @@ function paint(){if(!ev)return;const p=ev.price_guest_cents,b=BUNDLE[ev.slug];
   $("evWhere").innerHTML="📍 <b>"+esc(ev.venue_name||ev.location||"")+"</b>"+(ev.address?"<br>"+esc(ev.address):"");
   $("prices").innerHTML='<li><span>'+(es()?"Solo la entrada":"Ticket only")+'</span><b>'+money(p)+'</b></li>'+
     (b?'<li class="best"><span class="pl"><span>'+(es()?"Entrada + 1 año de membresía":"Ticket + 1 year of membership")+'</span><i class="off">'+(es()?"Membresía 50% de descuento":"Membership 50% off")+'</i><span class="how">'+(es()?"Marca la membresía abajo.":"Check the membership box below.")+'</span></span><b>'+money(p+b)+'</b></li>':'');
-  $("addonBox").hidden=!b;
+  $("addonBox").hidden=!b;$("nchal").hidden=!NCH[ev.slug];
   if(b){$("addT").textContent=es()?"Agrega 1 año de membresía del club":"Add 1 year of club membership";
     $("addOff").textContent=es()?"Membresía 50% de descuento · ahorra "+money(b):"Membership 50% off · save "+money(b);
     $("addFine").textContent=es()?"Se activa con tu entrada. Se renueva a $50 al año; cancela cuando quieras.":"Becomes active with your ticket. Renews at $50/year; cancel anytime.";
@@ -134,12 +166,46 @@ function total(){if(!ev)return;const p=ev.price_guest_cents,b=BUNDLE[ev.slug],n=
   $("goTxt").textContent=(es()?"Pagar ":"Pay ")+money(n*p+(m?b:0))+(es()?" de forma segura":" securely");}
 $("qty").addEventListener("change",total);$("addMem").addEventListener("change",()=>{$("err").textContent="";total();});
 
+/* Nations Challenge: which nation(s) the buyer represents, up to 3. Saved with the order and used for their new account. */
+const NAME_ISO={"United States":"US",Mexico:"MX",Guatemala:"GT","El Salvador":"SV",Honduras:"HN",Nicaragua:"NI","Costa Rica":"CR",Panama:"PA",Cuba:"CU",
+  "Dominican Republic":"DO","Puerto Rico":"PR",Haiti:"HT",Colombia:"CO",Venezuela:"VE",Ecuador:"EC",Peru:"PE",Bolivia:"BO",Chile:"CL",Argentina:"AR",
+  Uruguay:"UY",Paraguay:"PY",Brazil:"BR",Spain:"ES"};
+const CLUB_ISO=Object.values(NAME_ISO),MAXF=3;
+const FLAG_CODES="ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bl bm bn bo bq br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz de dj dk dm do dz ec ee eg eh er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gt gu gw gy hk hn hr ht hu id ie il im in iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md me mf mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sk sl sm sn so sr ss st sv sx sy sz tc td tg th tj tk tl tm tn to tr tt tv tw tz ua ug us uy uz va vc ve vg vi vn vu wf ws xk ye yt za zm zw".split(" ");
+const flagUrl=c=>"../assets/flags/"+String(c).toLowerCase()+".svg";
+function cName(c){try{return new Intl.DisplayNames([es()?"es":"en"],{type:"region"}).of(c);}catch(e){return c;}}
+let upSel=[];
+try{const f=JSON.parse(localStorage.getItem("lrc_flags")||"null");if(Array.isArray(f))upSel=f.map(x=>String(x).toUpperCase()).filter(x=>/^[A-Z]{2}$/.test(x)).slice(0,MAXF);
+  if(!upSel.length){const n=localStorage.getItem("lrc_flag");if(n&&NAME_ISO[n])upSel=[NAME_ISO[n]];}}catch(e){}
+function upAll(){return FLAG_CODES.map(c=>c.toUpperCase()).map(c=>[c,cName(c)]).filter(x=>x[1]&&x[1]!==x[0]).sort((a,b)=>a[1].localeCompare(b[1]));}
+function upToggle(c){const k=upSel.indexOf(c);if(k>=0)upSel.splice(k,1);else{if(upSel.length>=MAXF)upSel.shift();upSel.push(c);}
+  try{localStorage.setItem("lrc_flags",JSON.stringify(upSel));}catch(e){}$("err").textContent="";paintUpFlags();}
+function paintUpFlags(){const extra=upSel.filter(c=>!CLUB_ISO.includes(c));
+  const tile=c=>{const k=upSel.indexOf(c);return '<button type="button" class="uf'+(k>=0?" on":"")+'" data-c="'+c+'" aria-pressed="'+(k>=0)+'"><img src="'+flagUrl(c)+'" alt=""><span>'+esc(c==="US"?"USA":cName(c))+'</span></button>';};
+  $("upFlags").innerHTML=CLUB_ISO.map(tile).join("")+'<button type="button" class="uf other" data-c="OTHER" aria-expanded="'+!$("upOther").hidden+'" aria-controls="upOther"><span class="q">?</span><span>'+(es()?"Otro":"Other")+'</span></button>'+extra.map(tile).join("");
+  $("picked").textContent=upSel.length?(es()?"Representas: ":"Representing: ")+upSel.map(c=>c==="US"?(es()?"Estados Unidos":"United States"):cName(c)).join(" · "):"";}
+function paintUpList(){const q=($("upSearch").value||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const hits=upAll().filter(x=>!q||x[1].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(q)||x[0].toLowerCase()===q);
+  $("upList").innerHTML=hits.length?hits.map(x=>'<button type="button" class="ul'+(upSel.includes(x[0])?" on":"")+'" role="option" aria-selected="'+upSel.includes(x[0])+'" data-c="'+x[0]+'"><img src="'+flagUrl(x[0])+'" alt="" loading="lazy"><span>'+esc(x[1])+'</span>'+(upSel.includes(x[0])?"<b>✓</b>":"")+'</button>').join(""):'<p style="margin:8px;font-size:14px">'+(es()?"No encontramos ese país.":"No country matches that.")+'</p>';}
+function paintNch(){$("nchT").textContent=es()?"🏆 Reto de las Naciones":"🏆 Nations Challenge";
+  $("nchP").innerHTML=(es()?"Cada persona con entrada y cuenta del club cuenta para la nación que representa. La nación con más asistentes gana una fiesta temática en el club. ":"Every ticket holder with a club account counts for the nation they represent. The nation with the most attendees wins a theme-night party at the club. ")+'<a href="../nations/" target="_top">'+(es()?"Ver la tabla":"See the standings")+'</a>';
+  $("nchQ").textContent=es()?"¿Qué nación representas?":"Which nation do you represent?";
+  $("nchO").textContent=es()?"(toca hasta 3 si eres de varias)":"(tap up to 3 if you're mixed)";
+  $("upSearch").placeholder=es()?"Busca tu país":"Search your country";paintUpFlags();if(!$("upOther").hidden)paintUpList();}
+$("upFlags").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=b.dataset.c;
+  if(c==="OTHER"){const box=$("upOther");box.hidden=!box.hidden;b.setAttribute("aria-expanded",!box.hidden);if(!box.hidden){paintUpList();$("upSearch").focus({preventScroll:true});}return;}
+  upToggle(c);});
+$("upSearch").addEventListener("input",paintUpList);
+$("upList").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;const c=b.dataset.c;if(!upSel.includes(c))upToggle(c);$("upSearch").value="";$("upOther").hidden=true;paintUpFlags();});
+addEventListener("lrc-lang",paintNch);
+
 async function load(){
   if(q.get("paid")==="1"){let em="";try{em=localStorage.getItem("lrc_ticket_email")||"";}catch(e){}
     $("pgTitle").textContent=es()?"¡Listo!":"All set!";$("pgSub").textContent=es()?"Recibirás un recibo de Stripe por correo.":"Stripe will email you a receipt.";
     $("doneEmail").textContent=em||(es()?"el correo que usaste":"the email you used");
     if(em)$("doneAcct").href="../account/?email="+encodeURIComponent(em)+"&setup=1";
     if(q.get("m")==="1"){$("doneM3").innerHTML=es()?"<b>Tu membresía del club está activa</b> por un año. ¡Bienvenido!":"<b>Your club membership is active</b> for one year. Welcome aboard!";$("doneJoin").hidden=true;}
+    try{$("doneNli").hidden=localStorage.getItem("lrc_nch")!=="1";}catch(e){}
     $("done").hidden=false;return;}
   try{const r=await fetch(SB+"/rest/v1/events?select=*&listed=eq.true&sales_open=eq.true&price_guest_cents=gt.0&order=starts_at.asc.nullslast",{headers:{apikey:KEY}});
     const rows=await r.json();const want=q.get("event");
@@ -147,16 +213,17 @@ async function load(){
   if(!ev){$("none").hidden=false;return;}
   try{const s=JSON.parse(localStorage.getItem("lrc_session")||"null");const em=s&&s.user&&s.user.email;if(em)$("email").value=em;}catch(e){}
   try{const em=localStorage.getItem("lrc_ticket_email");if(em&&!$("email").value)$("email").value=em;}catch(e){}
-  paint();$("buy").hidden=false;
+  paint();paintNch();$("buy").hidden=false;
 }
 $("buy").addEventListener("submit",async e=>{e.preventDefault();
   const email=$("email").value.trim().toLowerCase(),err=$("err");err.textContent="";
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){err.textContent=es()?"Escribe un correo válido.":"Enter a valid email.";$("email").focus();return;}
+  if(NCH[ev.slug]&&!upSel.length){err.textContent=es()?"Elige la nación que representas (Reto de las Naciones).":"Pick the nation you represent (Nations Challenge).";$("nchal").scrollIntoView({block:"center",behavior:"smooth"});return;}
   const btn=$("go");btn.setAttribute("aria-busy","true");
-  try{localStorage.setItem("lrc_ticket_email",email);}catch(e){}
+  try{localStorage.setItem("lrc_ticket_email",email);if(NCH[ev.slug])localStorage.setItem("lrc_nch","1");else localStorage.removeItem("lrc_nch");}catch(e){}
   let ret;try{ret=(window.top||window).location.href;}catch(e){ret=location.href;}
   try{const r=await fetch(SB+"/functions/v1/buy-ticket",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},
-      body:JSON.stringify({event_id:ev.id,qty:+$("qty").value,guest_email:email,membership:!!BUNDLE[ev.slug]&&$("addMem").checked,lang:es()?"es":"en",return_url:ret})});
+      body:JSON.stringify({event_id:ev.id,qty:+$("qty").value,guest_email:email,membership:!!BUNDLE[ev.slug]&&$("addMem").checked,nations:NCH[ev.slug]?upSel.slice(0,MAXF):[],lang:es()?"es":"en",return_url:ret})});
     const j=await r.json();
     if(j.url){try{window.top.location.href=j.url;}catch(x){location.href=j.url;}return;}
     err.textContent=j.error==="already_member"?(es()?"Este correo ya tiene una membresía activa. Desmarca la membresía para comprar solo entradas.":"This email already has an active membership. Uncheck the membership box to buy tickets only."):j.error==="soldout"?(es()?"No quedan suficientes entradas.":"Not enough tickets left."):j.error==="closed"?(es()?"La venta de entradas está cerrada.":"Ticket sales are closed."):(es()?"No pudimos abrir el pago. Intenta de nuevo.":"We couldn't open checkout. Please try again.");
@@ -181,5 +248,5 @@ load();
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=603c5318"></script><script src="../assets/i18n.js?v=603c5318"></script>
+</script><script src="../assets/i18n-es.js?v=b1b2a681"></script><script src="../assets/i18n.js?v=b1b2a681"></script>
 </body></html>

@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hepta+Slab:wght@400;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,600..900&display=swap">
+<style>
+:root{--navy:#052a4b;--navy2:#0b3d6b;--deep:#021a30;--gold:#d6a844;--gold-hi:#f5d066;--gold-lo:#b68323;--red:#d51b2f;--cream:#fffaf1;--ink:#0d2238}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;max-width:100%;overflow-x:hidden;min-height:100%}
+body{background:#0a3a6e;color:#fff;font-family:"Hepta Slab",Georgia,serif}
+.wrap{width:100%;position:relative;padding:clamp(34px,6vw,64px) clamp(14px,4vw,40px) clamp(40px,6vw,70px);
+  background:radial-gradient(90% 60% at 50% 0%,rgba(245,208,102,.18),transparent 60%),linear-gradient(180deg,#1557a0 0%,#0d4683 45%,#0a3a6e 100%)}
+.wrap::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.55;background-image:radial-gradient(rgba(255,255,255,.08) 1px,transparent 1.3px);background-size:16px 16px}
+.inner{position:relative;max-width:680px;margin:0 auto;display:grid;gap:18px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold-hi);outline-offset:3px}
+.eyebrow{display:block;text-align:center;font:800 12.5px "Archivo",sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-hi)}
+h1{margin:6px 0 4px;text-align:center;font:900 clamp(32px,7vw,52px)/1.02 "Archivo",sans-serif;font-stretch:80%;text-transform:uppercase;letter-spacing:.01em;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.25)}
+.sub{margin:0;text-align:center;color:#dfe7f2;font-size:15.5px;line-height:1.5}
+.card{background:var(--cream);color:var(--ink);border-radius:22px;padding:clamp(18px,3.4vw,28px);box-shadow:0 0 0 3px var(--gold-hi),0 24px 50px -18px rgba(0,0,0,.6)}
+.card h2{margin:0 0 10px;font:900 clamp(20px,4vw,26px)/1.1 "Archivo",sans-serif;text-transform:uppercase;color:var(--navy)}
+.prize{display:flex;gap:14px;align-items:center;padding:14px;border-radius:16px;background:linear-gradient(180deg,#0b3d6b,#052a4b);color:#fff;box-shadow:inset 0 0 0 2px var(--gold)}
+.prize .tro{font-size:40px;line-height:1}.prize b{display:block;font:900 17px "Archivo",sans-serif;text-transform:uppercase;letter-spacing:.04em;color:var(--gold-hi)}
+.prize span{font-size:14.5px;line-height:1.45;color:#dfe7f2}
+.steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:10px}
+.steps li{display:flex;gap:12px;align-items:flex-start;font-size:15px;line-height:1.45}
+.steps li i{flex:0 0 28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:var(--gold-hi);font:900 13px "Archivo",sans-serif;font-style:normal}
+.fine{margin:12px 0 0;font-size:13px;color:#5b6b7e;line-height:1.45}
+.board{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.board li{display:grid;grid-template-columns:30px 46px 1fr auto;align-items:center;gap:10px;padding:10px 12px;border-radius:14px;background:#f1f4f8;position:relative;overflow:hidden}
+.board li .bar{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,rgba(245,208,102,.45),rgba(245,208,102,.15));z-index:0}
+.board li>*:not(.bar){position:relative;z-index:1}
+.board li.top{background:#fff3cf;box-shadow:inset 0 0 0 2px var(--gold)}
+.board .rk{font:900 18px "Archivo",sans-serif;color:var(--navy);text-align:center}
+.board img{width:46px;height:31px;object-fit:cover;border-radius:4px;box-shadow:0 0 0 1px rgba(0,0,0,.15),0 2px 6px rgba(0,0,0,.2)}
+.board .nm{font-weight:700;font-size:16px;color:var(--navy)}
+.board .ct{font:900 22px "Archivo",sans-serif;color:var(--navy);text-align:right}.board .ct small{display:block;font:600 11px "Hepta Slab",serif;color:#6a7a8c}
+.empty{text-align:center;padding:18px 10px;color:#3d4f63;font-size:15px}
+.total{margin:12px 0 0;text-align:center;font-size:14px;color:#3d4f63}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 22px;border-radius:999px;text-decoration:none;border:0;cursor:pointer;font:900 13.5px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.btn.red{background:var(--red);color:#fff;box-shadow:0 3px 0 #8f1020}.btn.gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--navy);box-shadow:0 3px 0 #8a6118}
+.btn.sm{padding:8px 12px;font-size:11px}.btn.line{background:#fff;box-shadow:inset 0 0 0 2px var(--navy);color:var(--navy)}
+label{display:block;margin:14px 0 6px;font:800 13px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--navy)}
+label .opt{font-weight:600;letter-spacing:.04em;text-transform:none;color:#8a97a8}
+input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:2px solid #d8dfe8;background:#fff;color:var(--ink)}
+input:focus{border-color:var(--gold);outline:0}
+.upflags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:6px;padding:2px}
+@media (min-width:560px){.upflags{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.upflags .uf{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border:0;border-radius:10px;background:#f4f6fa;box-shadow:inset 0 0 0 1.5px #dde3ec;cursor:pointer;font:inherit;font-size:11px;line-height:1.15;color:#0d2238;text-align:center}
+.upflags .uf img{width:36px;height:24px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.upflags .uf.on{background:#fff3cf;box-shadow:inset 0 0 0 2.5px #c8952f;font-weight:700}
+.upflags .uf.other .q{display:grid;place-items:center;width:36px;height:24px;border-radius:3px;background:#052a4b;color:#f5d066;font-weight:900;font-size:15px}
+.upother{margin-top:8px;padding:8px;border-radius:12px;background:#f4f6fa;box-shadow:inset 0 0 0 1.5px #dde3ec}
+.upother input{margin:0 0 8px}
+.uplist{max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:2px;-webkit-overflow-scrolling:touch}
+.uplist .ul{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border:0;border-radius:8px;background:#fff;font:inherit;font-size:15px;color:#0d2238;text-align:left;cursor:pointer}
+.uplist .ul img{width:30px;height:20px;object-fit:cover;border-radius:2px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex:0 0 auto}
+.uplist .ul span{flex:1}.uplist .ul.on{background:#fff3cf;font-weight:700}.uplist .ul b{color:#8a6118}
+.msg{margin:10px 0 0;font-size:14px;min-height:1em}.msg.err{color:#b3122a}.msg.ok{color:#1d6b35}
+.adm{box-shadow:0 0 0 3px #9fb7d3,0 24px 50px -18px rgba(0,0,0,.6)}
+.adm .tag{display:inline-block;margin-bottom:8px;background:var(--navy);color:var(--gold-hi);font:800 11px "Archivo",sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:5px 10px;border-radius:999px}
+.ents{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:6px}
+.ents li{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:10px;background:#f1f4f8;font-size:14.5px}
+.ents li .fl{display:flex;gap:3px}.ents li .fl img{width:24px;height:16px;object-fit:cover;border-radius:2px}
+.ents li .fl{flex:0 0 auto}.ents li .who{flex:1;text-align:left}
+.hide{display:none}
+</style></head>
+<body>
+<div class="wrap"><div class="inner">
+  <div>
+    <span class="eyebrow" id="eb">Inaugural Latino Heritage Celebration · Jan 21, 2027</span>
+    <h1 id="ttl">Nations Challenge</h1>
+    <p class="sub" id="sub">Which nation will bring the most people? Represent your flag.</p>
+  </div>
+
+  <div class="card">
+    <div class="prize"><div class="tro" aria-hidden="true">🏆</div><div><b id="pzT">The prize: a theme-night party</b><span id="pzS">The nation with the most attendees wins its own theme night at the club, on a date to be announced.</span></div></div>
+    <ol class="steps" id="steps">
+      <li><i>1</i><span id="st1"><b>Buy your ticket</b> and tap the nation you represent. Mixed? Pick up to 3.</span></li>
+      <li><i>2</i><span id="st2"><b>Create your free club account</b> with the same email.</span></li>
+      <li><i>3</i><span id="st3"><b>That's one point</b> for each nation you represent. Bring your people.</span></li>
+    </ol>
+    <p class="fine" id="fine">One point per person for each nation they represent. Counts paid tickets with a club account, plus guests the club adds by hand. Standings update live; the winner is announced at the celebration.</p>
+  </div>
+
+  <div class="card">
+    <h2 id="sbT">Standings</h2>
+    <ul class="board" id="board"><li style="display:block"><span class="empty" id="loading">Loading…</span></li></ul>
+    <p class="total" id="total"></p>
+  </div>
+
+  <div class="btnrow">
+    <a class="btn red" id="bT" href="../tickets/?event=gala-2027" target="_top">Get tickets</a>
+    <a class="btn gold" id="bA" href="../account/" target="_top">Create account</a>
+  </div>
+
+  <div class="card adm" id="adm" hidden>
+    <span class="tag" id="admTag">Executive Board only</span>
+    <h2 id="admT">Add someone by hand</h2>
+    <p class="fine" style="margin-top:0" id="admP">For cash or Zelle buyers, VIP guests and walk-ins. If you add their email and they also bought online with that email, they are only counted once.</p>
+    <form id="addF" novalidate>
+      <label for="anm" id="anmL">Full name</label><input id="anm" maxlength="80" autocomplete="off">
+      <label for="aem" id="aemL">Email <span class="opt">(optional)</span></label><input id="aem" type="email" inputmode="email" autocomplete="off">
+      <label id="upFlagLbl"><span id="aflL">Nation(s) they represent</span> <span class="opt" id="aflO">(up to 3)</span></label>
+      <div class="upflags" id="upFlags" role="group" aria-labelledby="upFlagLbl"></div>
+      <div class="upother" id="upOther" hidden>
+        <input id="upSearch" type="search" placeholder="Search a country" autocomplete="off" aria-label="Search a country">
+        <div class="uplist" id="upList" role="listbox" aria-label="All countries"></div>
+      </div>
+      <p class="msg" id="amsg" role="status"></p>
+      <div class="btnrow" style="justify-content:flex-start;margin-top:10px"><button class="btn red" id="aGo" type="submit">Add to the tally</button></div>
+    </form>
+    <ul class="ents" id="ents"></ul>
+  </div>
+</div></div>
+<script>
+const SB="https://ccfcvzmnaeasfiigtnvz.supabase.co",KEY="sb_publishable_nzBBd1P7v-mVTbbjfd8JSw_i0FXzcZm",SLUG="gala-2027";
+const $=id=>document.getElementById(id),es=()=>window.LRC_LANG==="es";
+const esc=s=>String(s==null?"":s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const NAME_ISO={"United States":"US",Mexico:"MX",Guatemala:"GT","El Salvador":"SV",Honduras:"HN",Nicaragua:"NI","Costa Rica":"CR",Panama:"PA",Cuba:"CU",
+  "Dominican Republic":"DO","Puerto Rico":"PR",Haiti:"HT",Colombia:"CO",Venezuela:"VE",Ecuador:"EC",Peru:"PE",Bolivia:"BO",Chile:"CL",Argentina:"AR",
+  Uruguay:"UY",Paraguay:"PY",Brazil:"BR",Spain:"ES"};
+const CLUB_ISO=Object.values(NAME_ISO),MAXF=3;
+const FLAG_CODES="ad ae af ag ai al am ao ar as at au aw ax az ba bb bd be bf bg bh bi bj bl bm bn bo bq br bs bt bw by bz ca cc cd cf cg ch ci ck cl cm cn co cr cu cv cw cx cy cz de dj dk dm do dz ec ee eg eh er es et fi fj fk fm fo fr ga gb gd ge gf gg gh gi gl gm gn gp gq gr gt gu gw gy hk hn hr ht hu id ie il im in iq ir is it je jm jo jp ke kg kh ki km kn kp kr kw ky kz la lb lc li lk lr ls lt lu lv ly ma mc md me mf mg mh mk ml mm mn mo mp mq mr ms mt mu mv mw mx my mz na nc ne nf ng ni nl no np nr nu nz om pa pe pf pg ph pk pl pm pn pr ps pt pw py qa re ro rs ru rw sa sb sc sd se sg sh si sk sl sm sn so sr ss st sv sx sy sz tc td tg th tj tk tl tm tn to tr tt tv tw tz ua ug us uy uz va vc ve vg vi vn vu wf ws xk ye yt za zm zw".split(" ");
+const flagUrl=c=>"../assets/flags/"+String(c).toLowerCase()+".svg";
+function cName(c){if(c==="US")return es()?"Estados Unidos":"United States";try{return new Intl.DisplayNames([es()?"es":"en"],{type:"region"}).of(c);}catch(e){return c;}}
+
+/* ---------- standings (public) ---------- */
+let rows=null,ev=null;
+async function loadBoard(){
+  try{const r=await fetch(SB+"/rest/v1/rpc/nation_tally",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({p_slug:SLUG})});
+    rows=r.ok?await r.json():[];}catch(e){rows=rows||[];}
+  paintBoard();}
+function paintBoard(){if(!rows)return;const b=$("board");
+  if(!rows.length){b.innerHTML='<li style="display:block"><p class="empty">'+(es()?"Todavía no hay puntos. ¡Pon a tu nación primero!":"No points yet. Put your nation on the board first!")+'</p></li>';$("total").textContent="";return;}
+  const max=Math.max(...rows.map(x=>+x.people));let rank=0,prev=null;
+  b.innerHTML=rows.map((x,i)=>{if(+x.people!==prev){rank=i+1;prev=+x.people;}
+    return '<li class="'+(rank===1?"top":"")+'"><span class="bar" style="width:'+Math.round(100*x.people/max)+'%"></span><span class="rk">'+(rank===1?"🥇":rank===2?"🥈":rank===3?"🥉":rank)+'</span><img src="'+flagUrl(x.code)+'" alt=""><span class="nm">'+esc(cName(x.code))+'</span><span class="ct">'+x.people+'<small>'+(es()?(+x.people===1?"persona":"personas"):(+x.people===1?"person":"people"))+'</small></span></li>';}).join("");
+  $("total").textContent=(es()?"Naciones en la tabla: ":"Nations on the board: ")+rows.length;}
+
+/* ---------- static text, both languages ---------- */
+function paintText(){const E=es();
+  $("eb").textContent=E?"Celebración Inaugural de la Herencia Latina · 21 de enero de 2027":"Inaugural Latino Heritage Celebration · Jan 21, 2027";
+  $("ttl").textContent=E?"Reto de las Naciones":"Nations Challenge";
+  $("sub").textContent=E?"¿Qué nación traerá más gente? Representa tu bandera.":"Which nation will bring the most people? Represent your flag.";
+  $("pzT").textContent=E?"El premio: una fiesta temática":"The prize: a theme-night party";
+  $("pzS").textContent=E?"La nación con más asistentes gana su propia noche temática en el club, en una fecha por anunciar.":"The nation with the most attendees wins its own theme night at the club, on a date to be announced.";
+  $("st1").innerHTML=E?"<b>Compra tu entrada</b> y toca la nación que representas. ¿Eres de varias? Elige hasta 3.":"<b>Buy your ticket</b> and tap the nation you represent. Mixed? Pick up to 3.";
+  $("st2").innerHTML=E?"<b>Crea tu cuenta gratis del club</b> con el mismo correo.":"<b>Create your free club account</b> with the same email.";
+  $("st3").innerHTML=E?"<b>Eso es un punto</b> para cada nación que representas. Trae a tu gente.":"<b>That's one point</b> for each nation you represent. Bring your people.";
+  $("fine").textContent=E?"Un punto por persona para cada nación que representa. Cuentan las entradas pagadas con cuenta del club, más los invitados que el club agrega a mano. La tabla se actualiza en vivo; el ganador se anuncia en la celebración.":"One point per person for each nation they represent. Counts paid tickets with a club account, plus guests the club adds by hand. Standings update live; the winner is announced at the celebration.";
+  $("sbT").textContent=E?"Tabla de posiciones":"Standings";
+  $("bT").textContent=E?"Comprar entradas":"Get tickets";$("bA").textContent=E?"Crear cuenta":"Create account";
+  $("admTag").textContent=E?"Solo Junta Ejecutiva":"Executive Board only";$("admT").textContent=E?"Agregar a alguien a mano":"Add someone by hand";
+  $("admP").textContent=E?"Para compras en efectivo o Zelle, invitados VIP y quienes lleguen en la puerta. Si pones su correo y también compró en línea con ese correo, cuenta una sola vez.":"For cash or Zelle buyers, VIP guests and walk-ins. If you add their email and they also bought online with that email, they are only counted once.";
+  $("anmL").textContent=E?"Nombre completo":"Full name";$("aemL").innerHTML=E?'Correo <span class="opt">(opcional)</span>':'Email <span class="opt">(optional)</span>';
+  $("aflL").textContent=E?"Nación(es) que representa":"Nation(s) they represent";$("aflO").textContent=E?"(hasta 3)":"(up to 3)";
+  $("upSearch").placeholder=E?"Busca un país":"Search a country";$("aGo").textContent=E?"Agregar a la tabla":"Add to the tally";
+  paintBoard();if(!$("adm").hidden){paintUpFlags();paintEnts();}}
+
+/* ---------- Executive Board: add people by hand ---------- */
+let sess=null,upSel=[],ents=[];
+function saveS(s){sess=s;try{s?localStorage.setItem("lrc_session",JSON.stringify(s)):localStorage.removeItem("lrc_session");}catch(e){}}
+async function token(){if(!sess)return null;
+  if(sess.expires_at-60<Date.now()/1000){const r=await fetch(SB+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:KEY,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:sess.refresh_token})});
+    if(!r.ok)return null;const j=await r.json();saveS({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1000)+(j.expires_in||3600)});}
+  return sess.access_token;}
+async function api(path,opt={}){const t=await token();if(!t)throw new Error("signin");
+  const r=await fetch(SB+path,{...opt,headers:{apikey:KEY,Authorization:"Bearer "+t,"Content-Type":"application/json",...(opt.headers||{})}});
+  const j=await r.json().catch(()=>null);if(!r.ok)throw new Error((j&&j.message)||"server");return j;}
+function myEmail(t){try{return JSON.parse(atob(t.split(".")[1].replace(/-/g,"+").replace(/_/g,"/"))).email.toLowerCase();}catch(e){return "";}}
+async function initAdmin(){try{sess=JSON.parse(localStorage.getItem("lrc_session")||"null");}catch(e){sess=null;}
+  if(!sess||!sess.access_token)return;
+  try{const t=await token();const em=t&&myEmail(t);if(!em)return;
+    const a=await api("/rest/v1/admins?select=email&email=eq."+encodeURIComponent(em));if(!a||!a.length)return;
+    const e=await api("/rest/v1/events?select=id&slug=eq."+SLUG);ev=e&&e[0];if(!ev)return;
+    $("adm").hidden=false;paintText();await loadEnts();}catch(e){}}
+async function loadEnts(){try{ents=await api("/rest/v1/nation_entries?select=id,name,email,nations,created_at&event_id=eq."+ev.id+"&removed_at=is.null&order=created_at.desc");}catch(e){ents=[];}paintEnts();}
+function paintEnts(){$("ents").innerHTML=ents.map(x=>'<li><span class="fl">'+x.nations.map(c=>'<img src="'+flagUrl(c)+'" alt="'+esc(cName(c))+'">').join("")+'</span><span class="who"><b>'+esc(x.name)+'</b>'+(x.email?' · '+esc(x.email):'')+'</span><button type="button" class="btn sm line" data-rm="'+x.id+'">'+(es()?"Quitar":"Remove")+'</button></li>').join("");}
+$("ents").addEventListener("click",async e=>{const b=e.target.closest("[data-rm]");if(!b)return;const x=ents.find(y=>y.id===b.dataset.rm);
+  if(!x||!confirmRemove(b))return;
+  try{await api("/rest/v1/nation_entries?id=eq."+x.id,{method:"PATCH",headers:{Prefer:"return=minimal"},body:JSON.stringify({removed_at:new Date().toISOString()})});}catch(err){}
+  await loadEnts();loadBoard();});
+/* two taps to remove (no pop-up dialogs) */
+function confirmRemove(b){if(b.dataset.sure==="1")return true;b.dataset.sure="1";b.textContent=es()?"¿Seguro? Toca otra vez":"Sure? Tap again";setTimeout(()=>{b.dataset.sure="";b.textContent=es()?"Quitar":"Remove";},4000);return false;}
+function upToggle(c){const k=upSel.indexOf(c);if(k>=0)upSel.splice(k,1);else{if(upSel.length>=MAXF)upSel.shift();upSel.push(c);}paintUpFlags();}
+function paintUpFlags(){const extra=upSel.filter(c=>!CLUB_ISO.includes(c));
+  const tile=c=>{const k=upSel.indexOf(c);return '<button type="button" class="uf'+(k>=0?" on":"")+'" data-c="'+c+'" aria-pressed="'+(k>=0)+'"><img src="'+flagUrl(c)+'" alt=""><span>'+esc(c==="US"?"USA":cName(c))+'</span></button>';};
+  $("upFlags").innerHTML=CLUB_ISO.map(tile).join("")+'<button type="button" class="uf other" data-c="OTHER" aria-expanded="'+!$("upOther").hidden+'"><span class="q">?</span><span>'+(es()?"Otro":"Other")+'</span></button>'+extra.map(tile).join("");}
+function paintUpList(){const q=($("upSearch").value||"").trim().toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+  const all=FLAG_CODES.map(c=>c.toUpperCase()).map(c=>[c,cName(c)]).filter(x=>x[1]&&x[1]!==x[0]).sort((a,b)=>a[1].localeCompare(b[1]));
+  const hits=all.filter(x=>!q||x[1].toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").includes(q));
+  $("upList").innerHTML=hits.map(x=>'<button type="button" class="ul'+(upSel.includes(x[0])?" on":"")+'" data-c="'+x[0]+'"><img src="'+flagUrl(x[0])+'" alt="" loading="lazy"><span>'+esc(x[1])+'</span>'+(upSel.includes(x[0])?"<b>✓</b>":"")+'</button>').join("");}
+$("upFlags").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;
+  if(b.dataset.c==="OTHER"){const box=$("upOther");box.hidden=!box.hidden;if(!box.hidden){paintUpList();$("upSearch").focus({preventScroll:true});}paintUpFlags();return;}upToggle(b.dataset.c);});
+$("upSearch").addEventListener("input",paintUpList);
+$("upList").addEventListener("click",e=>{const b=e.target.closest("[data-c]");if(!b)return;if(!upSel.includes(b.dataset.c))upToggle(b.dataset.c);$("upSearch").value="";$("upOther").hidden=true;paintUpFlags();});
+$("addF").addEventListener("submit",async e=>{e.preventDefault();const m=$("amsg"),nm=$("anm").value.trim(),em=$("aem").value.trim().toLowerCase();m.className="msg";m.textContent="";
+  if(nm.length<2){m.className="msg err";m.textContent=es()?"Escribe el nombre.":"Enter their name.";return;}
+  if(em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){m.className="msg err";m.textContent=es()?"Revisa el correo o déjalo en blanco.":"Check the email, or leave it blank.";return;}
+  if(!upSel.length){m.className="msg err";m.textContent=es()?"Elige al menos una nación.":"Pick at least one nation.";return;}
+  $("aGo").disabled=true;
+  try{await api("/rest/v1/nation_entries",{method:"POST",headers:{Prefer:"return=minimal"},body:JSON.stringify({event_id:ev.id,name:nm,email:em||null,nations:upSel.slice(0,MAXF)})});
+    m.className="msg ok";m.textContent=(es()?"Agregado: ":"Added: ")+nm;$("anm").value="";$("aem").value="";upSel=[];paintUpFlags();await loadEnts();loadBoard();}
+  catch(err){m.className="msg err";m.textContent=es()?"No se pudo agregar. Inicia sesión de nuevo e intenta otra vez.":"Couldn't add. Sign in again and retry.";}
+  $("aGo").disabled=false;});
+
+addEventListener("lrc-lang",paintText);
+paintText();loadBoard();initAdmin();
+setInterval(()=>{if(!document.hidden)loadBoard();},60000);
+</script>
+<script>
+/* site helper: links to other parts of the site open in the main window */
+(function(){
+  if(window.parent===window) return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]'); if(!a||e.defaultPrevented) return;
+    var h0=a.getAttribute('href')||''; if(h0.length>1&&h0.charAt(0)==='#') return;
+    if(e.metaKey||e.ctrlKey||e.shiftKey||e.button===1) return;
+    if(a.target==='_blank'||a.hasAttribute('download')) return;
+    var u; try{u=new URL(a.getAttribute('href'),location.href);}catch(err){return;}
+    if(u.origin!==location.origin) return;
+    e.preventDefault(); e.stopPropagation(); parent.postMessage({lrc:'go',href:u.href},'*');
+  },true);
+  addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;});
+})();
+</script><script src="../assets/i18n-es.js?v=b1b2a681"></script><script src="../assets/i18n.js?v=b1b2a681"></script>
+</body></html>

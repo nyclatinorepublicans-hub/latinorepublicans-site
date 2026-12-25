@@ -47,6 +47,7 @@ select:focus,input:focus{border-color:var(--gold);outline:0}
 .btnrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:16px}
 .btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:999px;text-decoration:none;font:900 13px "Archivo",sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .btn.red{background:var(--red);color:#fff;box-shadow:0 3px 0 #8f1020}.btn.gold{background:linear-gradient(180deg,var(--gold-hi),var(--gold));color:var(--navy);box-shadow:0 3px 0 #8a6118}.btn.line{box-shadow:inset 0 0 0 2px var(--navy);color:var(--navy)}
+[hidden]{display:none!important}
 .addon{display:flex;gap:12px;align-items:flex-start;margin:16px 0 0;padding:14px;border-radius:14px;background:#fff3cf;box-shadow:inset 0 0 0 2px var(--gold);cursor:pointer;text-transform:none;letter-spacing:0;font:inherit;color:var(--ink)}
 .addon:has(input:checked){background:#ffe9a8;box-shadow:inset 0 0 0 3px var(--gold-lo)}
 .addon input{flex:0 0 24px;width:24px;height:24px;margin:2px 0 0;padding:0;accent-color:var(--navy);cursor:pointer}
@@ -138,19 +139,23 @@ const esc=s=>String(s||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&g
 const money=c=>"$"+(c/100).toLocaleString("en-US",{minimumFractionDigits:c%100?2:0});
 /* events with a membership bundle: ticket + first year of dues half off ($25) */
 const BUNDLE={"gala-2027":2500};
+/* Christmas 2026: every ticket bought Dec 25–29 (New York time) comes with a free 1-year membership (granted by the database) */
+const XMAS={"gala-2027":[Date.parse("2026-12-25T05:00:00Z"),Date.parse("2026-12-30T04:59:59Z")]};
+const xmasOn=s=>{const w=XMAS[s],n=Date.now();return !!w&&n>=w[0]&&n<=w[1];};
+const bundleFor=s=>xmasOn(s)?0:BUNDLE[s];
 /* events in the Nations Challenge (buyers pick the nation they represent) */
 const NCH={"gala-2027":1};
 let q;try{q=new URLSearchParams((window.top||window).location.search);}catch(e){q=new URLSearchParams(location.search);}
 let ev=null;
 
 function fmt(iso,opts){return new Date(iso).toLocaleString(es()?"es-US":"en-US",Object.assign({timeZone:NY},opts));}
-function paint(){if(!ev)return;const p=ev.price_guest_cents,b=BUNDLE[ev.slug];
+function paint(){if(!ev)return;const p=ev.price_guest_cents,b=bundleFor(ev.slug),xm=xmasOn(ev.slug);
   $("evBadge").hidden=!ev.is_gala;
   $("evTitle").textContent=es()&&ev.title_es?ev.title_es:ev.title_en;
   const tba=ev.starts_at&&fmt(ev.starts_at,{hour:"2-digit",minute:"2-digit",hour12:false})==="00:00";
   $("evWhen").innerHTML=ev.starts_at?"<b>"+esc(fmt(ev.starts_at,{weekday:"long",month:"long",day:"numeric",year:"numeric"}))+"</b> · "+(tba?(es()?"Hora por anunciar":"Time TBA"):esc(fmt(ev.starts_at,{hour:"numeric",minute:"2-digit"}))+(ev.ends_at?"–"+esc(fmt(ev.ends_at,{hour:"numeric",minute:"2-digit"})):"")):esc((es()?ev.date_label_es:ev.date_label_en)||"");
   $("evWhere").innerHTML="📍 <b>"+esc(ev.venue_name||ev.location||"")+"</b>"+(ev.address?"<br>"+esc(ev.address):"");
-  $("prices").innerHTML='<li><span>'+(es()?"Solo la entrada":"Ticket only")+'</span><b>'+money(p)+'</b></li>'+
+  $("prices").innerHTML=(xm?'<li class="best"><span class="pl"><span>🎄 '+(es()?"Entrada + membresía GRATIS por 1 año":"Ticket + FREE 1-year membership")+'</span><i class="off">'+(es()?"Regalo de Navidad · hasta el 29 de dic.":"Christmas gift · through Dec 29")+'</i><span class="how">'+(es()?"Se activa sola con tu compra.":"Activates automatically with your purchase.")+'</span></span><b>'+money(p)+'</b></li>':'')+(xm?'':'<li><span>'+(es()?"Solo la entrada":"Ticket only")+'</span><b>'+money(p)+'</b></li>')+
     (b?'<li class="best"><span class="pl"><span>'+(es()?"Entrada + 1 año de membresía":"Ticket + 1 year of membership")+'</span><i class="off">'+(es()?"Membresía 50% de descuento":"Membership 50% off")+'</i><span class="how">'+(es()?"Marca la membresía abajo.":"Check the membership box below.")+'</span></span><b>'+money(p+b)+'</b></li>':'');
   $("addonBox").hidden=!b;$("nchal").hidden=!NCH[ev.slug];
   if(b){$("addT").textContent=es()?"Agrega 1 año de membresía del club":"Add 1 year of club membership";
@@ -159,7 +164,7 @@ function paint(){if(!ev)return;const p=ev.price_guest_cents,b=BUNDLE[ev.slug];
     $("addP").textContent="+"+money(b);}
   const keep=$("qty").value||"1";
   $("qty").innerHTML=[1,2,3,4,5,6,7,8,9,10].map(n=>'<option value="'+n+'">'+n+' · '+money(n*p)+'</option>').join("");$("qty").value=keep;total();}
-function total(){if(!ev)return;const p=ev.price_guest_cents,b=BUNDLE[ev.slug],n=+$("qty").value||1,m=!!b&&$("addMem").checked;
+function total(){if(!ev)return;const p=ev.price_guest_cents,b=bundleFor(ev.slug),n=+$("qty").value||1,m=!!b&&$("addMem").checked;
   $("tot").textContent=money(n*p+(m?b:0));$("totL").textContent=es()?"Total":"Total";
   const t=n+" × "+(es()?"entrada":"ticket")+" "+money(p);
   $("totBd").textContent=m?t+" + "+(es()?"membresía 1 año ":"1-year membership ")+money(b)+(es()?" (normal $50)":" (reg. $50)"):t;
@@ -223,7 +228,7 @@ $("buy").addEventListener("submit",async e=>{e.preventDefault();
   try{localStorage.setItem("lrc_ticket_email",email);if(NCH[ev.slug])localStorage.setItem("lrc_nch","1");else localStorage.removeItem("lrc_nch");}catch(e){}
   let ret;try{ret=(window.top||window).location.href;}catch(e){ret=location.href;}
   try{const r=await fetch(SB+"/functions/v1/buy-ticket",{method:"POST",headers:{"Content-Type":"application/json",apikey:KEY},
-      body:JSON.stringify({event_id:ev.id,qty:+$("qty").value,guest_email:email,membership:!!BUNDLE[ev.slug]&&$("addMem").checked,nations:NCH[ev.slug]?upSel.slice(0,MAXF):[],lang:es()?"es":"en",return_url:ret})});
+      body:JSON.stringify({event_id:ev.id,qty:+$("qty").value,guest_email:email,membership:!!bundleFor(ev.slug)&&$("addMem").checked,nations:NCH[ev.slug]?upSel.slice(0,MAXF):[],lang:es()?"es":"en",return_url:ret})});
     const j=await r.json();
     if(j.url){try{window.top.location.href=j.url;}catch(x){location.href=j.url;}return;}
     err.textContent=j.error==="already_member"?(es()?"Este correo ya tiene una membresía activa. Desmarca la membresía para comprar solo entradas.":"This email already has an active membership. Uncheck the membership box to buy tickets only."):j.error==="soldout"?(es()?"No quedan suficientes entradas.":"Not enough tickets left."):j.error==="closed"?(es()?"La venta de entradas está cerrada.":"Ticket sales are closed."):(es()?"No pudimos abrir el pago. Intenta de nuevo.":"We couldn't open checkout. Please try again.");
@@ -248,5 +253,5 @@ load();
   addEventListener('message',function(e){var d=e.data;if(!d||d.lrc!=='view')return;window.__LRCV=d;
     var p=document.getElementById('panel');if(p&&p.getAttribute('aria-hidden')==='false'&&window.placePanel)placePanel();});
 })();
-</script><script src="../assets/i18n-es.js?v=b1b2a681"></script><script src="../assets/i18n.js?v=b1b2a681"></script>
+</script><script src="../assets/i18n-es.js?v=7e6e1a9a"></script><script src="../assets/i18n.js?v=7e6e1a9a"></script>
 </body></html>
